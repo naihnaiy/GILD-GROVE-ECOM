@@ -3,29 +3,14 @@ import jwt from "jsonwebtoken";
 import axios from "axios";
 
 // =========================
-// LOGIN CUSTOMER (using mysql2 promise) with hCaptcha
+// LOGIN CUSTOMER (using mysql2 promise)
 // =========================
 export const loginUser = (db) => async (req, res) => {
   try {
-    const { email, phone, password, captchaToken } = req.body;
+    const { email, phone, password} = req.body;
 
     if ((!email && !phone) || !password) {
       return res.status(400).json({ message: "Email or phone and password are required" });
-    }
-
-    // ✅ Verify hCaptcha
-    if (!captchaToken) {
-      return res.status(400).json({ message: "Captcha token is required" });
-    }
-
-    const secret = process.env.HCAPTCHA_SECRET;
-    const captchaVerify = await axios.post(
-      "https://hcaptcha.com/siteverify",
-      new URLSearchParams({ secret, response: captchaToken })
-    );
-
-    if (!captchaVerify.data.success) {
-      return res.status(400).json({ message: "Captcha verification failed" });
     }
 
     // Build query dynamically

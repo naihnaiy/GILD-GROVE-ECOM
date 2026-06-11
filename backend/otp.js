@@ -58,32 +58,12 @@ const withRetry = async (fn, operation, maxRetries = 3, delay = 1000) => {
 // ===== Send OTP =====
 router.post("/send-otp", async (req, res) => {
   try {
-    const { email, phone, captchaToken } = req.body;
+    const { email, phone} = req.body;
     if (!email && !phone)
       return res
         .status(400)
         .json({ success: false, message: "Email or phone required" });
 
-       if (!captchaToken) {
-          return res.status(400).json({ success: false, message: "Captcha is required" });
-        }
-
-        // Verify with hCaptcha
-        const secret = process.env.HCAPTCHA_SECRET; // store secret in .env
-        const verifyUrl = `https://hcaptcha.com/siteverify`;
-
-        const response = await axios.post(
-          verifyUrl,
-          new URLSearchParams({
-            secret,
-            response: captchaToken,
-          }),
-          { headers: { "Content-Type": "application/x-www-form-urlencoded" } }
-        );
-
-        if (!response.data.success) {
-          return res.status(400).json({ success: false, message: "Captcha verification failed" });
-        } 
     const otp = generateOTP();
     const expiresAt = Date.now() + 300000; // 5 min
     const formattedPhone = formatPhone(phone);

@@ -211,11 +211,6 @@
   background: #f0f0f0;
   color: #000;
 }
-.captcha-wrapper {
-  display: flex;
-  justify-content: center; /* centers horizontally */
-  margin: 0.5rem 0;          /* optional spacing */
-}
 
 /* OTP Section */
 .otp-section {

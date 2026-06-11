@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import HCaptcha from "@hcaptcha/react-hcaptcha";
 import { useNavigate } from "react-router-dom";
 import "./sign.css";
 import locationsData from "./location.json";
@@ -8,12 +7,6 @@ import Select from "react-select";
 export default function Register() {
   const navigate = useNavigate();
   const [step, setStep] = useState(1);
-  const [captchaToken, setCaptchaToken] = useState(null);
-
-  const handleCaptchaVerify = (token) => {
-  setCaptchaToken(token);
-};
-
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -178,11 +171,6 @@ export default function Register() {
       return;
     }
 
-    if (!captchaToken) {
-    alert("Please complete the captcha.");
-    return;
-  }
-
     try {
       setStepLoadingText("Sending OTP...");
       setLoading(true);
@@ -193,7 +181,6 @@ export default function Register() {
         body: JSON.stringify({
           email: formData.email || "",
           phone: formData.phone || "",
-          captchaToken, 
         }),
       });
 
@@ -454,13 +441,6 @@ export default function Register() {
               <input type="text" name="zipcode" value={formData.zipcode} onChange={handleChange} className={errors.zipcode ? "error" : ""} placeholder="ZIP Code" />
               {errors.zipcode && <span className="error-message">{errors.zipcode}</span>}
             </div>
-
-              <div className="captcha-wrapper">
-                <HCaptcha
-                  sitekey={process.env.REACT_APP_HCAPTCHA_SITEKEY}
-                  onVerify={handleCaptchaVerify}
-                />
-              </div>
 
             <button className="lux-btn" type="submit">Send OTP</button>
           </form>

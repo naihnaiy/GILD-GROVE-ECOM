@@ -323,12 +323,6 @@ body {
   text-decoration: underline;
 }
 
-.captcha-wrapper-logad {
-  display: flex;
-  justify-content: center;
-  margin: 16px 0;
-}
-
 .actions-row-logad {
   margin-top: 16px;
 }

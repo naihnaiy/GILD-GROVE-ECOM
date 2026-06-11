@@ -1,5 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
-import HCaptcha from "@hcaptcha/react-hcaptcha";
+import React, { useState, useEffect} from "react";
 import { useNavigate } from "react-router-dom";
 import { FiMail, FiLock, FiUser } from "react-icons/fi";
 import "./log.css";
@@ -8,7 +7,6 @@ function AdminLogin() {
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [errors, setErrors] = useState({});
   const [isLoading, setIsLoading] = useState(false);
-  const [captchaToken, setCaptchaToken] = useState(null);
   const [showForgotModal, setShowForgotModal] = useState(false);
   const [forgotEmail, setForgotEmail] = useState("");
   const [step, setStep] = useState(1);
@@ -19,7 +17,6 @@ function AdminLogin() {
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [passwordError, setPasswordError] = useState("");
-  const captchaRef = useRef(null);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -36,7 +33,6 @@ function AdminLogin() {
   };
 
   const handleForgotChange = (e) => setForgotEmail(e.target.value);
-  const handleCaptchaVerify = (token) => setCaptchaToken(token);
 
   const validateForm = () => {
     const newErrors = {};
@@ -52,7 +48,6 @@ function AdminLogin() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validateForm()) return;
-    if (!captchaToken) return alert("Please complete the captcha");
 
     setIsLoading(true);
     try {
@@ -60,7 +55,7 @@ function AdminLogin() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
-        body: JSON.stringify({ ...formData, captchaToken }),
+        body: JSON.stringify(formData),
       });
 
       const data = await response.json();
@@ -72,8 +67,6 @@ function AdminLogin() {
     } catch (err) {
       alert(err.message || "Login failed");
       setFormData({ email: "", password: "" });
-       setCaptchaToken(null);
-      captchaRef.current?.resetCaptcha();
     } finally {
       setIsLoading(false);
     }
@@ -327,10 +320,6 @@ function AdminLogin() {
                     Forgot password?
                   </button>
                 </div>
-              </div>
-
-              <div className="captcha-wrapper-logad">
-                <HCaptcha sitekey={process.env.REACT_APP_HCAPTCHA_SITEKEY} onVerify={handleCaptchaVerify}   ref={captchaRef}/>
               </div>
 
               <div className="actions-row-logad">

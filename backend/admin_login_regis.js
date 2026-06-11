@@ -69,25 +69,12 @@ export const registerAdmin = (db) => async (req, res) => {
 // =========================
 export const loginAdmin = (db) => async (req, res) => {
   try {
-    const { email, password, captchaToken } = req.body;
+    const { email, password } = req.body;
 
     if (!email || !password) {
       return res.status(400).json({ message: "Please provide email and password" });
     }
-    if (!captchaToken) return res.status(400).json({ message: "Captcha token required" });
     
-    // Verify captcha
-    const secret = process.env.HCAPTCHA_SECRET;
-    const verifyUrl = "https://hcaptcha.com/siteverify";
-    const response = await axios.post(
-      verifyUrl,
-      new URLSearchParams({ secret, response: captchaToken }),
-      { headers: { "Content-Type": "application/x-www-form-urlencoded" } }
-    );
-    if (!response.data.success) {
-      return res.status(400).json({ message: "Captcha verification failed" });
-    }
-
     const [results] = await db.execute("SELECT * FROM users WHERE email = ? AND role = 'Admin'", [email]);
 
     if (results.length === 0) return res.status(401).json({ message: "Invalid email or password" });

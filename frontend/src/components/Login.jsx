@@ -1,5 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
-import HCaptcha from "@hcaptcha/react-hcaptcha";
+import React, { useState, useEffect} from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGoogle, faApple, faWindows } from "@fortawesome/free-brands-svg-icons";
@@ -12,7 +11,6 @@ export default function Login({ isOpen, onClose }) {
   const [hasError, setHasError] = useState(false);
   const [loading, setLoading] = useState(false);
   const [forgotLoading, setForgotLoading] = useState(false);
-  const [captchaToken, setCaptchaToken] = useState(null);
   const [showForgotModal, setShowForgotModal] = useState(false);
   const [forgotEmail, setForgotEmail] = useState("");
   const [step, setStep] = useState(1);
@@ -23,10 +21,8 @@ export default function Login({ isOpen, onClose }) {
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [passwordError, setPasswordError] = useState("");
-  const captchaRef = useRef(null);
 
   const navigate = useNavigate();
-  const handleCaptchaVerify = (token) => setCaptchaToken(token);
 
   useEffect(() => {
     document.body.style.overflow = showForgotModal ? "hidden" : "unset";
@@ -47,13 +43,6 @@ export default function Login({ isOpen, onClose }) {
 
 const handleSubmit = async (e) => {
   e.preventDefault();
-
-  if (!captchaToken) {
-    setHasError(true);
-    setError("Please complete the captcha.");
-    captchaRef.current?.resetCaptcha();
-    return;
-  }
 
   if (!formData.identifier || !formData.password) {
     triggerError();
@@ -81,7 +70,7 @@ const handleSubmit = async (e) => {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
-      body: JSON.stringify({ ...body, captchaToken }),
+      body: JSON.stringify(body),
     });
 
     const data = await res.json();
@@ -123,8 +112,6 @@ const handleSubmit = async (e) => {
     setHasError(true);
     setError("Invalid Credentials");
     setFormData({ identifier: "", password: "" });
-    setCaptchaToken(null);          // reset token
-    captchaRef.current?.resetCaptcha(); // reset HCaptcha visually
 };
 
   const maskContact = (contact) => {
@@ -371,13 +358,6 @@ const handleSubmit = async (e) => {
               </div>
 
               {error && <div className="error-text-login">{error}</div>}
-              <div className="input-group-login">
-                <HCaptcha
-                  sitekey={process.env.REACT_APP_HCAPTCHA_SITEKEY}
-                  onVerify={handleCaptchaVerify}
-                  ref={captchaRef}
-                />
-              </div>
 
               <button className="login-btn" type="submit" disabled={loading}>
                 {loading ? "Logging in..." : "LOG IN"}
