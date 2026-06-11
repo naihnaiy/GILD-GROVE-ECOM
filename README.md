@@ -1,46 +1,271 @@
 # Gild + Grove E-Commerce Platform
 
-The system operates as a full-fledged e-commerce platform specifically designed for Gild + Grove, a brand specializing in selling perfumes, body mists, scrubs, and soaps. It leverages a modern technology stack, with a React-based frontend providing an intuitive and responsive user interface for customers and administrators alike. The backend is built using Node.js and Express, ensuring robust server-side logic, while MySQL serves as the database for storing critical data such as user information, product details, and transaction records. Additionally, Socket.IO is integrated to support real-time features, enabling instant updates and interactive elements like live chat or notifications.
+## Overview
 
-The platform encompasses a wide range of functionalities to cater to both users and administrators. For customers, it includes essential features such as user registration and login, product browsing and management (focusing on the brand's perfume, body mist, scrub, and soap offerings), shopping cart operations, secure checkout processes, order tracking with detailed views, customer reviews and ratings, refund requests, and voucher redemption. On the administrative side, it offers comprehensive tools for managing categories, products, orders, user accounts, reviews, and overall dashboard analytics, allowing admins to monitor and control the e-commerce ecosystem effectively.
+Gild + Grove is a full-featured e-commerce platform developed for a beauty and personal care brand specializing in perfumes, body mists, body scrubs, and soaps. The platform provides a seamless shopping experience for customers while equipping business owners with powerful tools to manage products, orders, discounts, and business performance.
 
-Currently, the backend server is running in the background on the system, likely on a standard port such as 3001 (confirm via console output for exact details), ensuring the platform's core services are active and ready for use. If the earlier request to "create a background" referred to something else—like adding a background image, setting up a background service, or initiating another process—or if assistance is needed to start the frontend or make further modifications, please provide more specifics!
+The system is built using **React.js** for the frontend, **CSS** for styling, **Node.js** with **Express.js** for backend services, and **MySQL** for data storage. Additionally, **Socket.IO** is integrated to support real-time functionality such as notifications and order updates.
 
-## Getting Started
+---
 
-### Prerequisites
+## 🚀 Tech Stack
+
+### Frontend
+- React.js
+- CSS3
+- JavaScript
+
+### Backend
 - Node.js
+- Express.js
+
+### Database
 - MySQL
-- npm or yarn
 
-### Installation
-1. Clone the repository.
-2. Navigate to the backend directory and run `npm install`.
-3. Navigate to the frontend directory and run `npm install`.
-4. Set up your MySQL database and update the connection details in the backend configuration.
-5. Start the backend server: `npm start` in the backend directory.
-6. Start the frontend: `npm start` in the frontend directory.
+### Real-Time Communication
+- Socket.IO
 
-### Available Scripts
-- `npm start` (in backend): Runs the backend server with nodemon.
-- `npm start` (in frontend): Runs the React app in development mode.
+---
 
-### Analyzing the Bundle Size
+## 👥 User Roles
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+The platform supports two user roles: **Client** and **Business Owner (Administrator)**.
 
-### Making a Progressive Web App
+### 🛍️ Client
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Clients can:
 
-### Advanced Configuration
+- Browse and search products without logging in
+- View product details, ratings, and customer reviews
+- Register and log in to their accounts
+- Add products to their shopping cart
+- Place orders after logging in
+- Track order status and view order history
+- Redeem available and applicable discount vouchers
+- Request refunds for eligible orders
+- Manage their profile information
+- Submit product reviews and ratings for purchased products
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+#### Restrictions
 
-### Deployment
+- Guests can browse products and view reviews but cannot place orders.
+- Users must be logged in to purchase products.
+- Reviews can only be submitted by users who have purchased the product and are logged in.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+---
 
-### `npm run build` fails to minify
+### 🏪 Business Owner (Administrator)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Business owners have full administrative control over the platform.
+
+#### Product Management
+- Add products
+- Edit product information
+- Delete products
+- Manage product inventory and pricing
+
+#### Category Management
+- Add categories
+- Edit categories
+- Delete categories
+
+#### Discount Management
+- Create discount vouchers
+- Update discount vouchers
+- Delete discount vouchers
+- Configure discount eligibility and validity periods
+
+#### Order Management
+- View all customer orders
+- Update order statuses:
+  - Pending
+  - Shipped
+  - Cancelled
+  - Completed
+- Manage refund requests
+
+#### Customer & Review Management
+- View customer accounts
+- Monitor customer reviews and ratings
+- Reply to the customer reviews
+
+#### Dashboard & Analytics
+- View sales statistics and reports
+- Monitor total revenue
+- Track order performance
+- Analyze customer purchasing behavior
+- Identify best-selling products
+- Access business insights through an analytics dashboard
+
+---
+
+## ✨ Features
+
+### Customer Features
+
+- User registration and authentication
+- Product browsing and searching
+- Shopping cart management
+- Secure checkout process
+- Order tracking and history
+- Voucher and discount redemption
+- Product reviews and ratings
+- Refund request submission
+- Real-time notifications
+
+### Admin Features
+
+- Dashboard analytics and statistics
+- Product management (Create, Read, Update, Delete)
+- Category management
+- Discount voucher management
+- Order management and status updates
+- Customer account monitoring
+- Review monitoring
+- Sales and revenue tracking
+- Business analytics and reporting
+
+---
+
+## 📂 Project Structure
+
+```text
+gild-grove/
+│
+├── backend/
+│   ├── controllers/
+│   ├── routes/
+│   ├── middleware/
+│   ├── models/
+│   ├── config/
+│   └── server.js
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   └── package.json
+│
+└── README.md
+```
+
+---
+
+## ⚙️ Prerequisites
+
+Before running the project, ensure that the following are installed:
+
+- Node.js
+- npm or Yarn
+- MySQL
+
+---
+
+## 🔧 Installation
+
+### 1. Clone the Repository
+
+```bash
+git clone <repository-url>
+cd gild-grove
+```
+
+### 2. Install Backend Dependencies
+
+```bash
+cd backend
+npm install
+```
+
+### 3. Install Frontend Dependencies
+
+```bash
+cd ../frontend
+npm install
+```
+
+### 4. Configure Environment Variables
+
+Create a `.env` file inside the backend directory and configure the database connection:
+
+```env
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_password
+DB_NAME=gild_grove
+PORT=3001
+```
+
+### 5. Set Up the Database
+
+Create the MySQL database and import the required schema.
+
+### 6. Start the Backend Server
+
+```bash
+cd backend
+npm start
+```
+
+### 7. Start the Frontend Application
+
+```bash
+cd frontend
+npm start
+```
+
+---
+
+## ▶️ Available Scripts
+
+### Backend
+
+```bash
+npm start
+```
+
+Runs the Node.js and Express.js backend server.
+
+### Frontend
+
+```bash
+npm start
+```
+
+Runs the React development server.
+
+```bash
+npm run build
+```
+
+Builds the application for production deployment.
+
+---
+
+## 📊 System Highlights
+
+- Role-based access control for Clients and Business Owners
+- Secure authentication and authorization
+- Dynamic product and category management
+- Discount voucher system
+- Order lifecycle management
+- Customer review and rating system
+- Refund request processing
+- Sales and business analytics dashboard
+- Real-time updates using Socket.IO
+- Responsive user interface built with React.js and CSS
+
+---
+
+## 🎯 Future Enhancements
+
+- Online payment gateway integration
+- Wishlist functionality
+- Personalized product recommendations
+- Mobile application support
+- Advanced reporting and analytics
+
+---
+
+## 📄 License
+
+This project was developed for educational and academic purposes.
