@@ -1,4 +1,5 @@
 import bcrypt from "bcryptjs";
+import { consumeVerifiedOtp } from "./otp.js";
 
 // Generate unique Customer ID (promise-based)
 const generateCustomerID = async (db) => {
@@ -71,6 +72,11 @@ export const registerUser = (db) => async (req, res) => {
         if (phone && user.phone === phone)
           return res.status(400).json({ message: "Phone number already exists" });
       }
+    }
+
+    // Email/phone must have passed OTP verification (/api/verify-otp)
+    if (!consumeVerifiedOtp(email, phone)) {
+      return res.status(400).json({ message: "Please verify the OTP sent to your email or phone first." });
     }
 
     // Generate unique ID

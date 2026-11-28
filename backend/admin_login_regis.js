@@ -1,5 +1,5 @@
 import bcrypt from "bcryptjs";
-import axios from "axios";
+import { consumeVerifiedOtp } from "./otp.js";
 // Helper to generate unique Admin ID
 const generateAdminID = async (db) => {
   const prefix = "AM";
@@ -16,7 +16,8 @@ const generateAdminID = async (db) => {
 // =========================
 export const registerAdmin = (db) => async (req, res) => {
   try {
-    const { firstName, lastName, email, phone, password, country, region, city, zipcode, address } = req.body;
+    const { firstName, lastName, email, phone, password, country, region, city, address } = req.body;
+    const zipcode = req.body.zipcode ?? req.body.zip ?? null; // admin form sends "zip"
 
     // Required personal fields
     if (!firstName || !lastName || !address || !country || !region || !city) {
@@ -36,13 +37,18 @@ export const registerAdmin = (db) => async (req, res) => {
       if (phone && user.phone === phone) return res.status(400).json({ message: "Phone number already exists" });
     }
 
-    // Hash password if provided
-    let hashedPassword = null;
-    if (password) {
-      const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>]).{8,}$/;
-      if (!passwordRegex.test(password)) return res.status(400).json({ message: "Password does not meet requirements." });
-      hashedPassword = await bcrypt.hash(password, 10);
+    // Password is required for admins
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>_]).{8,}$/;
+    if (!password || !passwordRegex.test(password)) {
+      return res.status(400).json({ message: "Password does not meet requirements." });
     }
+
+    // Email/phone must have passed OTP verification (/api/verify-otp)
+    if (!consumeVerifiedOtp(email, phone)) {
+      return res.status(400).json({ message: "Please verify the OTP sent to your email or phone first." });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
 
     // Generate unique Admin ID
     const userID = await generateAdminID(db);

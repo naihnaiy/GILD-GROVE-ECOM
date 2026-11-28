@@ -3,6 +3,7 @@ import express from "express";
 import nodemailer from "nodemailer";
 import bcrypt from "bcrypt";
 import axios from "axios";
+import crypto from "crypto";
 import { setTimeout } from "timers/promises";
 import { config } from "./sms_email.js"; // adjust path
 
@@ -26,14 +27,16 @@ const transporter = nodemailer.createTransport({
     user: config.smtp.auth.user,
     pass: config.smtp.auth.pass,
   },
-  tls: { rejectUnauthorized: false },
 });
+
+const MAX_OTP_ATTEMPTS = 5;
+const RESET_WINDOW_MS = 10 * 60 * 1000; // time allowed to set a new password after verifying
 
 // ===== Helper Functions =====
 function generateOTP(length = 4) {
   let otp = "";
   for (let i = 0; i < length; i++) {
-    otp += Math.floor(Math.random() * 10);
+    otp += crypto.randomInt(10);
   }
   return otp;
 }
@@ -94,7 +97,7 @@ router.post("/send-otp", async (req, res) => {
 
     // Priority: Email > Phone
     if (email) {
-      otpStore.set(email, { otp, expiresAt, role });
+      otpStore.set(email, { otp, expiresAt, role, attempts: 0, verified: false });
 
       await withRetry(
         () =>
@@ -124,7 +127,7 @@ router.post("/send-otp", async (req, res) => {
         return r.data;
       }, "iProgSMS OTP send");
 
-      otpStore.set(formattedPhone, { otp, expiresAt, role });
+      otpStore.set(formattedPhone, { otp, expiresAt, role, attempts: 0, verified: false });
       return res.json({ success: true, message: "OTP sent via SMS" });
     }
   } catch (error) {
@@ -149,9 +152,20 @@ router.post("/verify-otp", async (req, res) => {
       otpStore.delete(key);
       return res.status(400).json({ message: "OTP expired" });
     }
-    if (stored.otp !== otp) return res.status(400).json({ message: "Invalid OTP" });
+    if (stored.verified) return res.json({ success: true, message: "OTP verified", role: stored.role });
 
-    otpStore.delete(key);
+    if (stored.otp !== String(otp)) {
+      stored.attempts += 1;
+      if (stored.attempts >= MAX_OTP_ATTEMPTS) {
+        otpStore.delete(key);
+        return res.status(429).json({ message: "Too many wrong attempts. Please request a new OTP." });
+      }
+      return res.status(400).json({ message: "Invalid OTP" });
+    }
+
+    // Keep the entry, marked verified, so /update-password can confirm it.
+    stored.verified = true;
+    stored.expiresAt = Date.now() + RESET_WINDOW_MS;
     return res.json({ success: true, message: "OTP verified", role: stored.role });
   } catch (error) {
     console.error("OTP verification error:", error);
@@ -169,10 +183,16 @@ router.post("/update-password", async (req, res) => {
     const db = req.app.get("db");
     const key = email || formatPhone(phone);
 
-    // Make sure OTP was verified before allowing password update
-    const verified = !otpStore.has(key);
-    if (!verified)
+    // Make sure an OTP for this account and role was actually verified
+    const stored = otpStore.get(key);
+    if (!stored || !stored.verified || stored.role !== role || Date.now() > stored.expiresAt)
       return res.status(400).json({ message: "OTP not verified or expired" });
+
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>_]).{8,}$/;
+    if (!passwordRegex.test(newPassword))
+      return res.status(400).json({ message: "Password does not meet requirements." });
+
+    otpStore.delete(key); // one-time use
 
     const hashedPassword = await bcrypt.hash(newPassword, 10);
 

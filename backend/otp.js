@@ -2,6 +2,7 @@
 import express from "express";
 import nodemailer from "nodemailer";
 import axios from "axios";
+import crypto from "crypto";
 import { setTimeout } from "timers/promises";
 import { config } from "./sms_email.js"; // adjust path
 
@@ -25,16 +26,29 @@ const transporter = nodemailer.createTransport({
     user: config.smtp.auth.user,
     pass: config.smtp.auth.pass,
   },
-  tls: { rejectUnauthorized: false },
 });
+
+const MAX_OTP_ATTEMPTS = 5;
+const VERIFIED_WINDOW_MS = 15 * 60 * 1000; // time allowed to finish registering after verifying
 
 // ===== Helper Functions =====
 function generateOTP(length = 4) {
   let otp = "";
   for (let i = 0; i < length; i++) {
-    otp += Math.floor(Math.random() * 10);
+    otp += crypto.randomInt(10);
   }
   return otp;
+}
+
+// Used by the register endpoints: returns true (and consumes the entry) only if
+// this email/phone passed /verify-otp recently.
+export function consumeVerifiedOtp(email, phone) {
+  const key = email || formatPhone(phone);
+  if (!key) return false;
+  const stored = otpStore.get(key);
+  if (!stored || !stored.verified || Date.now() > stored.expiresAt) return false;
+  otpStore.delete(key);
+  return true;
 }
 
 function formatPhone(phone) {
@@ -67,11 +81,10 @@ router.post("/send-otp", async (req, res) => {
     const otp = generateOTP();
     const expiresAt = Date.now() + 300000; // 5 min
     const formattedPhone = formatPhone(phone);
-    console.log("Generated OTP:", otp, "for", email || formattedPhone);
 
     // Priority: Email > Phone
     if (email) {
-      otpStore.set(email, { otp, expiresAt });
+      otpStore.set(email, { otp, expiresAt, attempts: 0, verified: false });
 
       await withRetry(
         () =>
@@ -101,7 +114,7 @@ router.post("/send-otp", async (req, res) => {
         return r.data;
       }, "iProgSMS OTP send");
 
-      otpStore.set(formattedPhone, { otp, expiresAt });
+      otpStore.set(formattedPhone, { otp, expiresAt, attempts: 0, verified: false });
       return res.json({ success: true, message: "OTP sent via SMS" });
     }
   } catch (error) {
@@ -116,7 +129,6 @@ router.post("/send-otp", async (req, res) => {
 router.post("/verify-otp", async (req, res) => {
   try {
     const { email, phone, otp } = req.body;
-        debugger; // <-- pause here, inspect req.body in Node inspector
 
     if (!otp || (!email && !phone))
       return res.status(400).json({
@@ -126,8 +138,6 @@ router.post("/verify-otp", async (req, res) => {
 
     const key = email || formatPhone(phone);
     const stored = otpStore.get(key);
-    debugger; // <-- pause here, inspect 'key', 'stored', and 'otp'
-    console.log("Verifying OTP:", { key, stored, receivedOtp: otp });
 
     if (!stored)
       return res.status(400).json({ success: false, message: "No OTP request found" });
@@ -135,10 +145,21 @@ router.post("/verify-otp", async (req, res) => {
       otpStore.delete(key);
       return res.status(400).json({ success: false, message: "OTP expired" });
     }
-    if (stored.otp !== otp)
-      return res.status(400).json({ success: false, message: "Invalid OTP" });
+    if (stored.verified)
+      return res.json({ success: true, message: "OTP verified successfully" });
 
-    otpStore.delete(key);
+    if (stored.otp !== String(otp)) {
+      stored.attempts += 1;
+      if (stored.attempts >= MAX_OTP_ATTEMPTS) {
+        otpStore.delete(key);
+        return res.status(429).json({ success: false, message: "Too many wrong attempts. Please request a new OTP." });
+      }
+      return res.status(400).json({ success: false, message: "Invalid OTP" });
+    }
+
+    // Keep the entry, marked verified, so the register endpoint can confirm it.
+    stored.verified = true;
+    stored.expiresAt = Date.now() + VERIFIED_WINDOW_MS;
     return res.json({ success: true, message: "OTP verified successfully" });
   } catch (error){
     console.error("OTP verification error:", error);

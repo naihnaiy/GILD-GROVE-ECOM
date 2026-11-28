@@ -1,13 +1,13 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
-import axios from "axios";
+import { getJwtSecret } from "./auth.js";
 
 // =========================
 // LOGIN CUSTOMER (using mysql2 promise)
 // =========================
 export const loginUser = (db) => async (req, res) => {
   try {
-    const { email, phone, password} = req.body;
+    const { email, phone, password } = req.body;
 
     if ((!email && !phone) || !password) {
       return res.status(400).json({ message: "Email or phone and password are required" });
@@ -57,7 +57,7 @@ export const loginUser = (db) => async (req, res) => {
     // Generate JWT for localStorage usage
     const token = jwt.sign(
       { id: user.userID, email: user.email, phone: user.phone },
-      process.env.JWT_SECRET || "mysecretkey",
+      getJwtSecret(),
       { expiresIn: "7d" }
     );
 
