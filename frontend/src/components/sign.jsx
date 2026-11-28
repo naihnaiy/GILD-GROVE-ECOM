@@ -1,11 +1,28 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { FiX } from "react-icons/fi";
 import "./sign.css";
+import "./auth.css";
 import locationsData from "./location.json";
 import Select from "react-select";
+import { notify } from "./notify";
 
-export default function Register() {
+// Shown as an overlay. Props (all optional):
+//  - onClose: close the overlay (defaults to going back to the home page, for the /sign route)
+//  - onSwitchToLogin: open the login overlay (used after signing up and by "Sign in" link)
+export default function Register({ onClose, onSwitchToLogin }) {
   const navigate = useNavigate();
+  const close = onClose || (() => navigate("/"));
+  const goToLogin = onSwitchToLogin || (() => navigate("/", { state: { openLogin: true } }));
+
+  // Lock page scroll while the overlay is open
+  useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, []);
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState({
     firstName: "",
@@ -128,12 +145,12 @@ export default function Register() {
     e.preventDefault();
 
     if (!formData.email && !formData.phone) {
-      alert("Please provide either email or phone.");
+      notify("Please provide either email or phone.");
       return;
     }
 
     if (Object.values(errors).some((err) => err)) {
-      alert("Fix errors before continuing.");
+      notify("Fix errors before continuing.");
       return;
     }
 
@@ -162,12 +179,12 @@ export default function Register() {
     e.preventDefault();
 
     if (!country || !region || !city || !formData.address || !formData.zipcode) {
-      alert("Please complete your address details.");
+      notify("Please complete your address details.");
       return;
     }
 
     if (!formData.email && !formData.phone) {
-      alert("Provide either email or phone for OTP.");
+      notify("Provide either email or phone for OTP.");
       return;
     }
 
@@ -186,7 +203,7 @@ export default function Register() {
 
       const data = await res.json();
       if (!res.ok) {
-        alert(data.message);
+        notify(data.message);
         return;
       }
 
@@ -194,7 +211,7 @@ export default function Register() {
       startOtpTimer();
     } catch (err) {
       console.log(err);
-      alert("Failed to send OTP.");
+      notify("Failed to send OTP.");
     } finally {
       setLoading(false);
       setStepLoadingText("");
@@ -236,7 +253,7 @@ export default function Register() {
       startOtpTimer();
     } catch (err) {
       console.log(err);
-      alert("Failed to resend OTP.");
+      notify("Failed to resend OTP.");
     } finally {
       setLoading(false);
       setStepLoadingText("");
@@ -266,13 +283,13 @@ export default function Register() {
       if (response.ok) {
         setStep(4);
         await new Promise((resolve) => setTimeout(resolve, 2000));
-        navigate("/", { state: { openLogin: true } });
+        goToLogin();
       } else {
-        alert(data.message);
+        notify(data.message);
       }
     } catch (err) {
       console.error(err);
-      alert("Something went wrong.");
+      notify("Something went wrong.");
     } finally {
       setLoading(false);
       setStepLoadingText("");
@@ -341,14 +358,23 @@ export default function Register() {
   }
 
   return (
-    <div className="lux-white-wrapper">
+    <div
+      className="gg-auth"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="gg-signup-title"
+      onMouseDown={(e) => e.target === e.currentTarget && !loading && close()}
+    >
       {loading && <LoadingOverlay message={stepLoadingText} />}
-      <div className="lux-white-card">
+      <div className="gg-auth-box gg-auth-box--wide gg-signup">
+        <button type="button" className="gg-auth-close" onClick={close} aria-label="Close">
+          <FiX />
+        </button>
+
         {/* HEADER */}
-        <div className="lux-header">
-          <h2>Create Account</h2>
-          <p>Sign up to get started</p>
-        </div>
+        <p className="gg-auth-eyebrow">Gild + Grove</p>
+        <h2 className="gg-auth-title" id="gg-signup-title">Create an account</h2>
+        <p className="gg-auth-sub">Join the inner circle for early releases and private offers.</p>
 
         {/* PROGRESS STEPS */}
         <div className="horizontal-steps">
@@ -474,7 +500,16 @@ export default function Register() {
         )}
 
         {/* STEP 4 */}
-        {step === 4 && <div className="success-message">Registration successful! Redirecting to login...</div>}
+        {step === 4 && <div className="success-message">Registration successful! Taking you to sign in…</div>}
+
+        {step < 4 && (
+          <p className="gg-auth-foot">
+            Already have an account?{" "}
+            <button type="button" className="gg-auth-link gg-auth-link--strong" onClick={goToLogin}>
+              Sign in
+            </button>
+          </p>
+        )}
       </div>
     </div>
   );

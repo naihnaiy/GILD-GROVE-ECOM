@@ -5,6 +5,7 @@ import locations from "./location.json";
 import {FiMail, FiPhone} from "react-icons/fi";
 import "./userprofile.css";
 import UserSidebar from "./usersidebar";
+import { notify } from "./notify";
 
 const UserProfile = () => {
   const storedUser = JSON.parse(localStorage.getItem("user") || "{}");
@@ -81,12 +82,13 @@ useEffect(() => {
 
       console.log("Backend user data:", data); // 🔵 Check backend response
 
-      // Map country name to country code
-      const selectedCountry = countryOptions.find(c => c.name === data.country) || countryOptions[0];
+      // Saved values may be names ("Philippines") or codes ("PH") — accept both
+      const same = (a, b) => String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase();
+      const selectedCountry =
+        countryOptions.find(c => same(c.name, data.country) || same(c.code, data.country)) || countryOptions[0];
       setCountry(selectedCountry.code);
 
-      // Map region name to region code
-      const selectedRegion = selectedCountry.regions.find(r => r.name === data.region);
+      const selectedRegion = selectedCountry.regions.find(r => same(r.name, data.region) || same(r.code, data.region));
       setRegion(selectedRegion ? selectedRegion.code : "");
 
       // Set cities based on selected region
@@ -163,13 +165,18 @@ useEffect(() => {
         });
       }
 
+      // Save full names (e.g. "Philippines", "National Capital Region") — the same
+      // format sign-up uses — instead of the dropdown codes ("PH", "NCR").
+      const countryObj = countryOptions.find((c) => c.code === country);
+      const regionObj = countryObj?.regions.find((r) => r.code === region);
+
       const payload = {
         first_name: firstName,
         last_name: lastName,
         email,
         phone,
-        country,
-        region,
+        country: countryObj?.name || country,
+        region: regionObj?.name || region,
         city,
         zip_code: zipCode,
         address,
@@ -184,7 +191,7 @@ useEffect(() => {
 
       const data = await res.json();
       if (res.ok) {
-        alert("Profile updated successfully!");
+        notify("Profile updated successfully!");
         setIsEditing(false);
 
         // Update localStorage & sidebar
@@ -195,11 +202,11 @@ useEffect(() => {
         localStorage.setItem("user", JSON.stringify(updatedUser));
         window.dispatchEvent(new Event("userUpdated"));
       } else {
-        alert(data.message || "Error updating profile");
+        notify(data.message || "Error updating profile");
       }
     } catch (err) {
       console.error(err);
-      alert("Error updating profile");
+      notify("Error updating profile");
     }
   };
 
@@ -208,7 +215,7 @@ const handleSendOTP = async (action) => {
     let payload = {};
     if (email) payload.email = email;
     else if (phone) payload.phone = phone;
-    else return alert("Email or phone required for OTP");
+    else return notify("Email or phone required for OTP");
 
     const res = await fetch(`http://localhost:8800/api/otp-res/send-otp`, {
       method: "POST",
@@ -230,17 +237,17 @@ const handleSendOTP = async (action) => {
         setShowDeleteOTPModal(true);
       }
     } else {
-      alert(data.message || "Error sending OTP");
+      notify(data.message || "Error sending OTP");
     }
   } catch (err) {
     console.error(err);
-    alert("Error sending OTP");
+    notify("Error sending OTP");
   }
 };
 
   const handleVerifyOTP = async (action) => {
   const code = (action === "password" ? otp : deleteOtp).join("");
-  if (code.length !== 4) return alert("Enter complete 4-digit OTP");
+  if (code.length !== 4) return notify("Enter complete 4-digit OTP");
 
   try {
     const payload = { email, otp: code };
@@ -262,8 +269,8 @@ const handleSendOTP = async (action) => {
           body: JSON.stringify({ currentPassword: tempCurrentPassword, newPassword: tempNewPassword }),
         });
         const updateData = await updateRes.json();
-        if (updateRes.ok) alert("Password updated successfully!");
-        else alert(updateData.message || "Error updating password");
+        if (updateRes.ok) notify("Password updated successfully!");
+        else notify(updateData.message || "Error updating password");
 
         setOtp(["", "", "", ""]);
         setCurrentPassword("");
@@ -276,11 +283,11 @@ const handleSendOTP = async (action) => {
         setShowConfirmDelete(true); // modal to type DELETE
       }
     } else {
-      alert(data.message || "Incorrect OTP");
+      notify(data.message || "Incorrect OTP");
     }
   } catch (err) {
     console.error(err);
-    alert("OTP verification error");
+    notify("OTP verification error");
   }
 };
 
@@ -295,7 +302,7 @@ const handleSendOTP = async (action) => {
   };
 
 const handleDeleteAccount = async () => {
-  if (confirmDeleteWord !== "DELETE") return alert('Type "DELETE" to confirm');
+  if (confirmDeleteWord !== "DELETE") return notify('Type "DELETE" to confirm');
 
   try {
     const res = await fetch(`http://localhost:8800/api/profile/delete/${userId}`, {
@@ -304,14 +311,14 @@ const handleDeleteAccount = async () => {
 
     const data = await res.json();
     if (res.ok) {
-      alert("Account deleted successfully!");
+      notify("Account deleted successfully!");
       handleLogout();
     } else {
-      alert(data.message || "Error deleting account");
+      notify(data.message || "Error deleting account");
     }
   } catch (err) {
     console.error(err);
-    alert("Error deleting account");
+    notify("Error deleting account");
   }
 };
   return (
@@ -377,16 +384,6 @@ const handleDeleteAccount = async () => {
                   </div>
                 </div>
               </form>
-
-            <p className="delete-account-link" onClick={() => setShowDeleteModal(true)}>
-              Delete Account
-            </p>
-              <p
-                className="change-password-link"
-                onClick={() => setShowPasswordModal(true)}
-              >
-              Change Password
-              </p>
             </div>
 
             <div className="form-section">
@@ -470,6 +467,34 @@ const handleDeleteAccount = async () => {
                   />
                 </div>
               </form>
+            </div>
+
+            {/* ACCOUNT & SECURITY */}
+            <div className="form-section gg-account-section">
+              <h2 className="section-title">Account &amp; Security</h2>
+
+              <div className="gg-account-row">
+                <div className="gg-account-row-text">
+                  <p className="gg-account-row-title">Password</p>
+                  <p className="gg-account-row-desc">Change the password you use to sign in.</p>
+                </div>
+                <button type="button" className="gg-account-btn" onClick={() => setShowPasswordModal(true)}>
+                  Change password
+                </button>
+              </div>
+
+              <div className="gg-account-row gg-account-row--danger">
+                <div className="gg-account-row-text">
+                  <p className="gg-account-row-title">Delete account</p>
+                  <p className="gg-account-row-desc">
+                    Permanently remove your account and all of its data, including orders and saved details.
+                    This can't be undone.
+                  </p>
+                </div>
+                <button type="button" className="gg-account-btn gg-account-btn--danger" onClick={() => setShowDeleteModal(true)}>
+                  Delete account
+                </button>
+              </div>
             </div>
             {/* BOTTOM BUTTONS */}
             {isEditing && (

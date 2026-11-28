@@ -1,6 +1,6 @@
 /* TOP BAR */
 .topbar {
-  background: #0f0f0f;
+  background: #1c1a17;
   padding: 8px 0;
   font-size: 14px;
 }
@@ -25,7 +25,7 @@
 
 .hero-text {
   color: #fff;
-  text-shadow: 0px 2px 10px rgba(0,0,0,0.4);
+  text-shadow: 0px 2px 10px rgba(28, 26, 23,0.4);
   text-align: center;
 }
 
@@ -44,7 +44,7 @@
 
 /* PRODUCTS */
 .product-card {
-  background: #fff;
+  background: #fffdf9;
   border-radius: 8px;
   padding-bottom: 10px;
   transition: 0.2s;
@@ -53,7 +53,7 @@
 .prod-img {
   width: 100%;
   height: 400px;
-  background: #e2e3e5;
+  background: #e8dfd2;
   border-radius: 6px;
 }
 
@@ -88,15 +88,15 @@
 
 /* ===== PRODUCT CARD ===== */
 .product-card {
-  background: #fff;
+  background: #fffdf9;
   border-radius: 12px;
   overflow: hidden;
-  border: 1px solid #eee;
+  border: 1px solid #e8dfd2;
   transition: 0.3s ease;
 }
 
 .product-card:hover {
-  box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+  box-shadow: 0 8px 28px rgba(28, 26, 23,0.12);
   transform: translateY(-5px);
 }
 
@@ -105,7 +105,7 @@
   width: 100%;
   height: 220px;
   overflow: hidden;
-  border-bottom: 1px solid #f2f2f2;
+  border-bottom: 1px solid #f6f1e9;
 }
 
 .product-img {
@@ -129,7 +129,7 @@
 .product-price {
   font-size: 18px;
   font-weight: 600;
-  color: #000;
+  color: #1c1a17;
   padding-bottom: 18px;
 }
 
@@ -151,14 +151,14 @@
 .product-price {
   font-size: 17px;
   font-weight: 700;
-  color: #000;
+  color: #1c1a17;
   margin: 0;
 }
 
 /* Description */
 .product-desc {
   font-size: 14px;
-  color: #555;
+  color: #4a453f;
   margin-bottom: 8px;
   line-height: 1.3;
 }
@@ -166,14 +166,14 @@
 /* Rating Stars */
 .product-rating {
   font-size: 16px;
-  color: #ffb300;
+  color: #a67c52;
   margin-bottom: 12px;
 }
 
 
 /* Cart icon button */
 .cart-icon-btn {
-  color: black;
+  color: #1c1a17;
   background: transparent;
   padding: 10px 12px;
   border: none;
@@ -201,8 +201,8 @@
 .filter-bar {
   width: 100%;
   padding: 15px 40px;
-  background: #fff;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  background: #fffdf9;
+  box-shadow: 0 2px 8px rgba(28, 26, 23,0.08);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -218,8 +218,8 @@
 
 .filter-select {
   padding: 8px 12px;
-  border: 1px solid #ccc;
-  background: white;
+  border: 1px solid #d4c9ba;
+  background: #fffdf9;
   font-size: 0.9rem;
   border-radius: 4px;
   cursor: pointer;
@@ -229,14 +229,14 @@
 
 .filter-select:focus {
   outline: none;
-  border-color: #000;
+  border-color: #1c1a17;
 }
 
 /* ---------- BLANK SLIDER SECTION ---------- */
 .blank-slider {
   width: 100%;
   height: 350px;
-  background: white;
+  background: #fffdf9;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -249,14 +249,14 @@
 .slider-empty-box {
   width: 80%;
   height: 100%;
-  background: #f2f2f2;
+  background: #f6f1e9;
   border-radius: 10px;
-  border: 2px dashed #ccc;
+  border: 2px dashed #d4c9ba;
 }
 
 /* Arrow Buttons */
 .slider-btn {
-  background: #000;
+  background: #1c1a17;
   color: white;
   border: none;
   padding: 4px 10px;
@@ -267,7 +267,7 @@
 }
 
 .slider-btn:hover {
-  background: #333;
+  background: #2f2b26;
 }
 
 .left-btn {

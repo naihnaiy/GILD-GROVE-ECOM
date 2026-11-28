@@ -1,0 +1,417 @@
+/* ==========================================================
+   GILD + GROVE — Sign in / Create account / Forgot password overlays
+   Everything is scoped under .gg-auth so the admin pages that share
+   class names with these forms (log.css, sign.css) are not affected.
+   ========================================================== */
+
+.gg-auth {
+  --ga-paper: #fbf8f3;
+  --ga-cream: #f6f1e9;
+  --ga-sand: #ece3d6;
+  --ga-ink: #1c1a17;
+  --ga-ink-soft: #4a453f;
+  --ga-muted: #8a8178;
+  --ga-bronze: #a67c52;
+  --ga-line: rgba(28, 26, 23, 0.16);
+  --ga-error: #b3412e;
+  --ga-serif: "Cormorant Garamond", "Times New Roman", serif;
+  --ga-sans: "Montserrat", -apple-system, "Segoe UI", sans-serif;
+
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(16px, 6vh, 72px) 16px;
+  overflow-y: auto;
+  background: rgba(28, 26, 23, 0.55);
+  backdrop-filter: blur(4px);
+  animation: ga-fade 0.25s ease both;
+}
+
+.gg-auth,
+.gg-auth * { font-family: var(--ga-sans); box-sizing: border-box; }
+
+@keyframes ga-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ga-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Box ---------- */
+.gg-auth-box {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin: auto 0;
+  padding: clamp(32px, 5vw, 48px) clamp(24px, 5vw, 44px) 32px;
+  background: var(--ga-paper);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.5);
+  text-align: left;
+  color: var(--ga-ink);
+  animation: ga-rise 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+/* Thin bronze rule across the top */
+.gg-auth-box::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ga-bronze), #d9b98f);
+}
+.gg-auth-box--wide { max-width: 720px; }
+
+.gg-auth .gg-auth-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ga-ink);
+  font-size: 20px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.gg-auth .gg-auth-close:hover { background: var(--ga-sand); }
+
+/* ---------- Heading ---------- */
+.gg-auth .gg-auth-eyebrow {
+  margin: 0 0 12px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ga-bronze);
+}
+.gg-auth .gg-auth-title {
+  margin: 0 0 6px;
+  font-family: var(--ga-serif);
+  font-size: clamp(32px, 4vw, 40px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0;
+  color: var(--ga-ink);
+}
+.gg-auth .gg-auth-sub {
+  margin: 0 0 28px;
+  font-family: var(--ga-serif);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--ga-ink-soft);
+}
+
+/* ---------- Fields ---------- */
+.gg-auth-form { display: flex; flex-direction: column; gap: 18px; }
+
+.gg-auth-field { display: flex; flex-direction: column; gap: 8px; margin: 0; }
+.gg-auth-field > span,
+.gg-auth-field-row {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ga-ink-soft);
+}
+.gg-auth-field-row { display: flex; justify-content: space-between; align-items: baseline; }
+
+.gg-auth .gg-auth-field input,
+.gg-signup .lux-input-group input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--ga-line);
+  border-radius: 2px !important;
+  background: #fff;
+  font-size: 14px;
+  color: var(--ga-ink);
+  box-shadow: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.gg-auth .gg-auth-field input::placeholder,
+.gg-signup .lux-input-group input::placeholder { color: #b0a89f; }
+.gg-auth .gg-auth-field input:focus,
+.gg-signup .lux-input-group input:focus {
+  outline: none;
+  border-color: var(--ga-ink);
+  box-shadow: 0 0 0 3px rgba(166, 124, 82, 0.15);
+}
+.gg-auth .gg-auth-field input.is-error,
+.gg-signup .lux-input-group input.error { border-color: var(--ga-error); background: #fdf6f4; }
+
+.gg-auth .gg-auth-error,
+.gg-signup .error-message {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ga-error);
+}
+
+/* ---------- Buttons & links ---------- */
+.gg-auth .gg-auth-btn,
+.gg-signup .lux-btn {
+  width: 100%;
+  margin-top: 6px;
+  padding: 15px 20px;
+  border: 1px solid var(--ga-ink);
+  border-radius: 0;
+  background: var(--ga-ink);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transform: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.gg-auth .gg-auth-btn:hover:not(:disabled),
+.gg-signup .lux-btn:hover:not(:disabled) { background: transparent; color: var(--ga-ink); transform: none; }
+.gg-auth .gg-auth-btn:disabled,
+.gg-signup .lux-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.gg-auth .gg-auth-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ga-ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.gg-auth .gg-auth-link:hover { color: var(--ga-bronze); }
+.gg-auth .gg-auth-link--strong { font-size: 13px; font-weight: 500; color: var(--ga-ink); }
+
+.gg-auth .gg-auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 26px 0 18px;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ga-muted);
+}
+.gg-auth .gg-auth-divider::before,
+.gg-auth .gg-auth-divider::after { content: ""; flex: 1; height: 1px; background: var(--ga-line); }
+
+.gg-auth-social { display: flex; justify-content: center; gap: 12px; }
+.gg-auth .gg-auth-social button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid var(--ga-line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ga-ink);
+  font-size: 16px;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+.gg-auth .gg-auth-social button:hover { border-color: var(--ga-ink); }
+
+.gg-auth .gg-auth-foot {
+  margin: 26px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--ga-line);
+  text-align: center;
+  font-size: 13px;
+  color: var(--ga-muted);
+}
+
+.gg-auth button:focus-visible,
+.gg-auth a:focus-visible,
+.gg-auth input:focus-visible { outline: 2px solid var(--ga-bronze); outline-offset: 2px; }
+
+/* ==========================================================
+   Create account (sign.jsx markup)
+   ========================================================== */
+.gg-signup .horizontal-steps {
+  margin: 0 0 30px;
+  padding: 0;
+}
+.gg-signup .horizontal-steps::before { top: 13px; left: 16%; right: 16%; height: 1px; background: var(--ga-line); }
+.gg-signup .step-badge {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--ga-line);
+  background: var(--ga-paper);
+  color: var(--ga-muted);
+  font-family: var(--ga-serif);
+  font-size: 15px;
+  font-weight: 500;
+}
+.gg-signup .step-item.active .step-badge,
+.gg-signup .step-item.complete .step-badge { background: var(--ga-ink); border-color: var(--ga-ink); color: #fff; }
+.gg-signup .step-item.complete .step-badge { background: var(--ga-bronze); border-color: var(--ga-bronze); }
+.gg-signup .step-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--ga-muted);
+}
+.gg-signup .step-item.active .step-label { color: var(--ga-ink); font-weight: 500; }
+
+.gg-signup .lux-form { gap: 18px; }
+.gg-signup .input-row { gap: 16px; }
+.gg-signup .lux-input-group label {
+  margin-bottom: 8px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ga-ink-soft);
+}
+.gg-signup .error-message { margin-top: 6px; }
+
+/* react-select fields */
+.gg-signup .lux-select__control {
+  min-height: 46px !important;
+  border: 1px solid var(--ga-line) !important;
+  border-radius: 2px !important;
+  background: #fff !important;
+  box-shadow: none !important;
+}
+.gg-signup .lux-select__control--is-focused { border-color: var(--ga-ink) !important; box-shadow: 0 0 0 3px rgba(166, 124, 82, 0.15) !important; }
+.gg-signup .lux-select__control--is-disabled { background: var(--ga-cream) !important; }
+.gg-signup .lux-select__placeholder { color: #b0a89f !important; font-size: 14px !important; }
+.gg-signup .lux-select__single-value { color: var(--ga-ink) !important; font-size: 14px; }
+.gg-signup .lux-select__indicator-separator { display: none; }
+.gg-signup .lux-select__menu {
+  z-index: 5 !important;
+  border: 1px solid var(--ga-line) !important;
+  border-radius: 2px !important;
+  box-shadow: 0 18px 40px -20px rgba(28, 26, 23, 0.4) !important;
+}
+.gg-signup .lux-select__option { font-size: 14px !important; }
+.gg-signup .lux-select__option--is-focused { background: var(--ga-cream) !important; color: var(--ga-ink) !important; }
+.gg-signup .lux-select__option--is-selected { background: var(--ga-ink) !important; color: #fff !important; }
+
+/* OTP step */
+.gg-signup .otp-section { padding: 8px 0 0; }
+.gg-signup .otp-section h3 {
+  margin-bottom: 8px;
+  font-family: var(--ga-serif);
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--ga-ink);
+}
+.gg-signup .otp-section > p { font-size: 13px; color: var(--ga-ink-soft); }
+.gg-signup .otp-box-container { gap: 12px; margin: 26px 0; }
+.gg-signup .otp-box,
+.gg-auth-forgot .otp-box-logad {
+  width: 56px;
+  height: 64px;
+  border: 1px solid var(--ga-line);
+  border-radius: 2px;
+  background: #fff;
+  font-family: var(--ga-serif);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--ga-ink);
+}
+.gg-signup .otp-box:focus,
+.gg-auth-forgot .otp-box-logad:focus { outline: none; border-color: var(--ga-ink); box-shadow: 0 0 0 3px rgba(166, 124, 82, 0.15); }
+.gg-signup .otp-timer { font-size: 12px; color: var(--ga-muted); }
+.gg-signup .resend-btn {
+  padding: 4px 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ga-ink);
+  text-underline-offset: 3px;
+}
+.gg-signup .resend-btn:hover { background: none; color: var(--ga-bronze); }
+
+.gg-signup .success-message {
+  margin: 8px 0 0;
+  padding: 16px;
+  border: 1px solid rgba(166, 124, 82, 0.4);
+  border-radius: 2px;
+  background: var(--ga-cream);
+  color: var(--ga-ink);
+  text-align: center;
+  font-family: var(--ga-serif);
+  font-size: 20px;
+}
+
+/* Full-screen spinner shown while sending/verifying */
+.gg-auth .loading-overlay { z-index: 4000; background: rgba(28, 26, 23, 0.6); font-size: 13px; letter-spacing: 0.1em; }
+.gg-auth .spinner { border: 3px solid rgba(255, 255, 255, 0.25); border-top-color: #d9b98f; width: 42px; height: 42px; }
+
+/* ==========================================================
+   Forgot password (Login.jsx markup, classes shared with admin log.css)
+   ========================================================== */
+.gg-auth-forgot.modal-overlay-logad { z-index: 3100; background: rgba(28, 26, 23, 0.55); align-items: center; }
+.gg-auth-forgot .modal-container-logad {
+  position: relative;
+  max-width: 440px;
+  padding: 0 clamp(24px, 5vw, 40px) 32px;
+  border-radius: 0;
+  background: var(--ga-paper);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.5);
+  animation: ga-rise 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.gg-auth-forgot .modal-container-logad::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ga-bronze), #d9b98f);
+}
+.gg-auth-forgot .modal-header-logad { padding: 40px 0 18px; border-bottom: 1px solid var(--ga-line); }
+.gg-auth-forgot .modal-title-logad {
+  margin: 0;
+  font-family: var(--ga-serif);
+  font-size: 32px;
+  font-weight: 400;
+  color: var(--ga-ink);
+}
+.gg-auth-forgot .step-content-logad { padding-top: 22px; }
+.gg-auth-forgot .step-description-logad { font-size: 13px; line-height: 1.6; color: var(--ga-ink-soft); }
+.gg-auth-forgot .input-group-logad input {
+  padding: 13px 14px 13px 42px;
+  border: 1px solid var(--ga-line);
+  border-radius: 2px !important;
+  background: #fff;
+  font-size: 14px;
+}
+.gg-auth-forgot .input-group-logad input:focus { border-color: var(--ga-ink); box-shadow: 0 0 0 3px rgba(166, 124, 82, 0.15); }
+.gg-auth-forgot .input-group-logad .input-icon-logad { left: 14px; color: var(--ga-muted); font-size: 16px; }
+.gg-auth-forgot .submit-btn-logad {
+  width: 100%;
+  padding: 15px 20px;
+  border: 1px solid var(--ga-ink);
+  border-radius: 0;
+  background: var(--ga-ink);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  box-shadow: none;
+  transform: none;
+}
+.gg-auth-forgot .submit-btn-logad:hover:not(:disabled) { background: transparent; color: var(--ga-ink); transform: none; box-shadow: none; }
+.gg-auth-forgot .error-message-logad { color: var(--ga-error); font-size: 12px; }
+.gg-auth-forgot .otp-timer-logad { font-size: 12px; color: var(--ga-muted); }
+.gg-auth-forgot .resend-btn-logad { color: var(--ga-ink); font-size: 12px; font-weight: 500; }
+
+@media (max-width: 640px) {
+  .gg-signup .input-row { flex-direction: column; gap: 18px; }
+  .gg-signup .otp-box { width: 50px; height: 58px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gg-auth, .gg-auth-box, .gg-auth-forgot .modal-container-logad { animation: none; }
+}

@@ -1,41 +1,101 @@
 {
+  "welcome": "Hello, and welcome to Gild + Grove. I'm the Gild Crew assistant — ask me about orders, delivery, payments, refunds or finding a scent.",
   "intents": [
     {
       "tag": "greeting",
-      "patterns": ["hi", "hello", "hey", "good day"],
-      "responses": [
-        "Hello ✨ How can I help you today?",
-        "Hi there! Looking for something special?"
-      ]
+      "patterns": ["hi", "hello", "hey", "good day", "good morning", "good afternoon", "good evening", "kumusta"],
+      "response": "Hello ✨ How can I help you today? You can tap one of the topics below or type your question.",
+      "actions": []
+    },
+    {
+      "tag": "thanks",
+      "patterns": ["thank", "thanks", "salamat", "ty"],
+      "response": "You're very welcome. Is there anything else I can help you with?",
+      "actions": []
+    },
+    {
+      "tag": "track_order",
+      "patterns": ["track", "tracking", "where is my order", "order status", "status of my order", "my order", "parcel", "package"],
+      "response": "You can follow every order from My Orders. Open the order and choose View Details to see its progress — from Order Received through to Delivered — and the delivery map.",
+      "actions": [{ "label": "Go to My Orders", "to": "/ordertabs" }]
     },
     {
       "tag": "shipping",
-      "patterns": ["shipping", "delivery", "how long", "arrive"],
-      "responses": [
-        "🚚 Orders usually arrive within 2–5 business days.",
-        "Delivery takes 2–5 days depending on your location."
-      ]
+      "patterns": ["shipping", "delivery", "deliver", "how long", "arrive", "shipping fee", "ship"],
+      "response": "Orders usually arrive within 2–5 business days, depending on your location. A ₱50 shipping fee is added at checkout.",
+      "actions": [{ "label": "Track an order", "to": "/ordertabs" }]
     },
     {
       "tag": "payment",
-      "patterns": ["payment", "pay", "cod", "cash on delivery"],
-      "responses": [
-        "💳 We accept Cash on Delivery and online payments.",
-        "You can pay via COD or online checkout."
+      "patterns": ["payment", "pay", "cod", "cash on delivery", "gcash", "maya", "card", "credit", "debit"],
+      "response": "At checkout you can pay by Cash on Delivery, Credit/Debit Card, GCash or Maya. Orders waiting for payment appear under To Pay in My Orders.",
+      "actions": [{ "label": "See orders to pay", "to": "/ordertabs" }]
+    },
+    {
+      "tag": "refund",
+      "patterns": ["refund", "refunds", "return", "returns", "exchange", "damaged", "broken", "wrong item", "money back"],
+      "response": "For completed orders, open the order in My Orders and choose Request Refund, then tell us what went wrong. Our team reviews every request and you can follow its status right there.",
+      "actions": [{ "label": "Go to My Orders", "to": "/ordertabs" }]
+    },
+    {
+      "tag": "cancel",
+      "patterns": ["cancel", "cancellation", "change my order"],
+      "response": "To cancel, open the order from My Orders and choose View Details. If the order can still be cancelled, you'll see the option to cancel it there.",
+      "actions": [{ "label": "Go to My Orders", "to": "/ordertabs" }]
+    },
+    {
+      "tag": "voucher",
+      "patterns": ["voucher", "discount", "promo", "coupon", "code", "sale"],
+      "response": "Vouchers are applied in your cart or at checkout — tap Apply Voucher to see the ones available to you.",
+      "actions": [{ "label": "Browse the shop", "to": "/shop" }]
+    },
+    {
+      "tag": "perfume_advice",
+      "patterns": ["perfume", "fragrance", "scent", "smell", "recommend", "suggest", "signature", "long lasting", "lasting"],
+      "response": "Finding a signature scent is personal. Our journal has a short guide to fragrance families (floral, oriental, woody and fresh) to help you choose — or browse the perfume collection directly.",
+      "actions": [
+        { "label": "Read the scent guide", "to": "/blog/1" },
+        { "label": "Shop perfumes", "to": "/shop?category=Perfume" }
       ]
     },
     {
-      "tag": "product_perfume",
-      "patterns": ["perfume", "fragrance", "scent"],
-      "responses": [
-        "🌸 Our perfumes are long-lasting and crafted for everyday luxury.",
-        "Looking for a fresh or sweet scent? I can help!"
+      "tag": "body_care",
+      "patterns": ["soap", "scrub", "mist", "body care", "skin", "sensitive"],
+      "response": "Our soaps, scrubs and body mists are made in small batches. You'll find each product's details and size options on its page.",
+      "actions": [
+        { "label": "Shop soaps", "to": "/shop?category=Soap" },
+        { "label": "Shop scrubs", "to": "/shop?category=Scrub" }
       ]
+    },
+    {
+      "tag": "account",
+      "patterns": ["password", "account", "profile", "email", "phone number", "address", "login", "log in", "sign in"],
+      "response": "You can update your details and address, or change your password, from My Profile. If you've forgotten your password, use Forgot password? on the sign-in window.",
+      "actions": [{ "label": "Go to My Profile", "to": "/userprof" }]
+    },
+    {
+      "tag": "review",
+      "patterns": ["review", "rate", "rating", "feedback"],
+      "response": "Once an order is completed it appears under Rate & Review in My Orders. Reviews you've written are collected in My Reviews.",
+      "actions": [
+        { "label": "Rate an order", "to": "/ordertabs" },
+        { "label": "My Reviews", "to": "/myreview" }
+      ]
+    },
+    {
+      "tag": "human",
+      "patterns": ["human", "agent", "person", "staff", "talk to someone", "real person", "contact", "email you", "call"],
+      "response": "I'm an automated assistant, so I can't connect you to a person here. For anything I can't answer, please email the team at hello@gildandgrove.com.",
+      "actions": []
     }
   ],
-  "fallback": [
-    "Hmm 🤔 I’m not sure about that yet.",
-    "Can you try asking in another way?",
-    "I’m still learning, but I’d love to help!"
+  "fallback": "I'm not sure about that one yet. Try one of the topics below — or email the team at hello@gildandgrove.com.",
+  "quickReplies": [
+    "Track my order",
+    "Shipping & delivery",
+    "Payment options",
+    "Returns & refunds",
+    "Using a voucher",
+    "Help me choose a perfume"
   ]
 }

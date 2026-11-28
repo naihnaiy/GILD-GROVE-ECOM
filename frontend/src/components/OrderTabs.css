@@ -23,10 +23,10 @@
 
 /* Order panel box (same as edit panel style) */
 .order-tabs-container {
-  background: white;
+  background: #fffdf9;
   border-radius: 18px;
   padding: 20px;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.10);
+  box-shadow: 0 8px 30px rgba(28, 26, 23,0.10);
   width: 100%;
   height: 745px;
   display: flex;
@@ -49,8 +49,8 @@
   align-items: center;
   gap: 8px;
   padding: 8px 14px;
-  background: #f5f5f5;
-  border: 1px solid #eee;
+  background: #f6f1e9;
+  border: 1px solid #e8dfd2;
   font-size: 13px;
   cursor: pointer;
   border-radius: 10px;
@@ -63,13 +63,13 @@
 }
 
 .status-filter-btn.active {
-  background: #2d2d2d;
+  background: #1c1a17;
   color: #fff;
-  border-color: #2d2d2d;
+  border-color: #1c1a17;
 }
 
 .filter-count {
-  background: #ddd;
+  background: #ddd3c5;
   padding: 2px 6px;
   border-radius: 6px;
   font-size: 11px;
@@ -89,9 +89,9 @@
   width: 100%;
   padding: 12px 14px;
   border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 3px 8px rgba(0,0,0,0.04);
-  border: 1px solid #f0f0f0;
+  background: #fffdf9;
+  box-shadow: 0 3px 8px rgba(28, 26, 23,0.04);
+  border: 1px solid #f6f1e9;
   align-items: center;
   transition: all 0.15s ease;
   min-height: 70px;
@@ -99,7 +99,7 @@
 
 .order-card.compact:hover {
   transform: translateY(-1px);
-  box-shadow: 0 5px 12px rgba(0,0,0,0.06);
+  box-shadow: 0 5px 12px rgba(28, 26, 23,0.06);
 }
 
 .order-left {
@@ -108,7 +108,7 @@
   overflow: hidden;
   border-radius: 8px;
   flex-shrink: 0;
-  border: 1px solid #f5f5f5;
+  border: 1px solid #f6f1e9;
 }
 
 .order-thumb {
@@ -133,21 +133,21 @@
 .order-title-min {
   font-size: 14px;
   font-weight: 700;
-  color: #222;
+  color: #1c1a17;
   margin: 0 0 3px 0;
   line-height: 1.2;
 }
 
 .order-meta-min {
   font-size: 11px;
-  color: #777;
+  color: #8a8178;
   margin: 0 0 4px 0;
 }
 
 .order-price-min {
   font-weight: 700;
   font-size: 14px;
-  color: #e67e22;
+  color: #a67c52;
   margin: 0;
 }
 
@@ -166,7 +166,7 @@
 
 /* Completed order buttons */
 .order-actions-min .order-again-btn {
-  background-color: #2ecc71;
+  background-color: #5b7a5a;
   color: white;
   border: none;
   padding: 6px 12px;
@@ -184,7 +184,7 @@
 }
 
 .order-actions-min .review-btn {
-  background-color: #9b59b6;
+  background-color: #a67c52;
   color: white;
   border: none;
   padding: 6px 12px;
@@ -207,10 +207,10 @@
   margin-bottom: 14px;
 
   border-radius: 8px;
-  border: 1px solid #ddd;
-  background-color: #fff;
+  border: 1px solid #ddd3c5;
+  background-color: #fffdf9;
   font-size: 14px;
-  color: #333;
+  color: #2f2b26;
   outline: none;
   cursor: pointer;
   appearance: none;  
@@ -224,12 +224,12 @@
 }
 
 .refund-modal-box select:hover {
-  border-color: #bbb;
+  border-color: #d4c9ba;
 }
 
 .refund-modal-box select:focus {
-  border-color: #000;
-  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.08);
+  border-color: #1c1a17;
+  box-shadow: 0 0 0 2px rgba(28, 26, 23, 0.08);
 }
 
 .refund-modal-box option {
@@ -263,7 +263,7 @@
 .details-btn {
   background: none;
   border: none;
-  color: #333;
+  color: #2f2b26;
   font-size: 11px;
   cursor: pointer;
   display: flex;
@@ -275,7 +275,7 @@
 }
 
 .details-btn:hover {
-  color: #000;
+  color: #1c1a17;
   transform: translateY(-1px);
 }
 
@@ -291,14 +291,14 @@
 .pagination-container button {
   font-size: 13px;      /* ✅ FIX */
   padding: 6px 12px;
-  background: #f3f3f3;
-  border: 1px solid #ddd;
+  background: #f6f1e9;
+  border: 1px solid #ddd3c5;
   cursor: pointer;
   border-radius: 8px;
   font-weight: 600;
 }
 .pagination-container button:hover:not(:disabled) {
-  background: #e5e5e5;
+  background: #e8dfd2;
 }
 
 .pagination-container button:disabled {
@@ -307,7 +307,7 @@
 }
 
 .page-active {
-  background: #2d2d2d !important;
+  background: #1c1a17 !important;
   color: white !important;
 }
 
@@ -315,7 +315,7 @@
 .no-orders {
   padding: 24px;
   text-align: center;
-  color: #666;
+  color: #5f5850;
 }
 
 /* ---------------------------
@@ -329,7 +329,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(rgba(0,0,0,0.48), rgba(0,0,0,0.48));
+  background: linear-gradient(rgba(28, 26, 23,0.48), rgba(28, 26, 23,0.48));
   z-index: 999999;
   padding: 24px;
 }
@@ -340,11 +340,11 @@
 .wallet-modal-box {
   width: 420px;
   max-width: calc(100% - 48px);
-  background: #ffffff;
+  background: #fffdf9;
   border-radius: 12px;
   padding: 20px;
   z-index: 1000000;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 18px 40px rgba(28, 26, 23, 0.16);
   animation: popIn 200ms ease;
   outline: none;
 }
@@ -360,7 +360,7 @@
 .modal-sub {
   font-size: 12px;
   font-weight: 700;
-  color: #888;
+  color: #8a8178;
   letter-spacing: 1px;
 }
 
@@ -368,12 +368,12 @@
   margin-top: 2px;
   font-size: 16px;
   font-weight: 800;
-  color: #222;
+  color: #1c1a17;
 }
 
 .modal-close {
   border: none;
-  background: #f1f1f1;
+  background: #f6f1e9;
   padding: 8px;
   border-radius: 8px;
   cursor: pointer;
@@ -382,7 +382,7 @@
 /* divider */
 .payment-divider {
   height: 1px;
-  background: linear-gradient(90deg, #eee, #f8f8f8);
+  background: linear-gradient(90deg, #e8dfd2, #f6f1e9);
   margin: 14px 0 18px;
   border-radius: 2px;
 }
@@ -393,21 +393,21 @@
   justify-content: space-between;
   align-items: baseline;
   margin-bottom: 12px;
-  background: #f5f5f5; /* light gray background */
+  background: #f6f1e9; /* light gray background */
   padding: 10px 12px;
   border-radius: 10px;
 }
 
 .small-label {
   font-size: 12px;
-  color: #666;
+  color: #5f5850;
   font-weight: 700;
 }
 
 .total-amount {
   font-size: 20px;
   font-weight: 700;
-  color: black;
+  color: #1c1a17;
 }
 
 /* form elements */
@@ -416,14 +416,14 @@
   font-size: 12px;
   margin: 6px 0 6px;
   font-weight: 700;
-  color: #444;
+  color: #4a453f;
 }
 
 .payment-input {
   width: 100%;
   padding: 12px;
   border-radius: 10px;
-  border: 1px solid #e0e0e0;
+  border: 1px solid #e8dfd2;
   font-size: 14px;
   margin-bottom: 10px;
 }
@@ -447,8 +447,8 @@
 }
 
 .payment-cancel-btn {
-  background: #f5f5f5;
-  border: 1px solid #e2e2e2;
+  background: #f6f1e9;
+  border: 1px solid #e8dfd2;
   padding: 10px 14px;
   border-radius: 10px;
   cursor: pointer;
@@ -456,7 +456,7 @@
 }
 
 .payment-submit-btn {
-  background: black;
+  background: #1c1a17;
   color: white;
   padding: 10px 14px;
   border-radius: 10px;
@@ -467,7 +467,7 @@
 
 /* muted text */
 .muted {
-  color: #666;
+  color: #5f5850;
   font-size: 13px;
   margin-bottom: 8px;
   text-align: center;
@@ -486,7 +486,7 @@
   font-size: 20px;
   text-align: center;
   border-radius: 8px;
-  border: 1px solid #e0e0e0;
+  border: 1px solid #e8dfd2;
   outline: none;
 }
 
@@ -513,8 +513,8 @@
   align-items: center;
   gap: 15px;
   padding: 15px;
-  background: #fff;
-  border: 1px solid #e4e4e4;
+  background: #fffdf9;
+  border: 1px solid #e8dfd2;
   border-radius: 10px;
 }
 
@@ -535,13 +535,13 @@
 }
 
 .product-variant {
-  color: #888;
+  color: #8a8178;
   font-size: 14px;
   margin-top: 3px;
 }
 
 .rate-now-btn {
-  background: #000;
+  background: #1c1a17;
   color: #fff;
   padding: 10px 16px;
   border-radius: 8px;
@@ -551,11 +551,11 @@
 }
 
 .rate-now-btn:hover {
-  background: #222;
+  background: #1c1a17;
 }
 
 .already-rated {
-  color: green;
+  color: #5b7a5a;
   font-weight: 600;
 }
 
@@ -566,7 +566,7 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.5); /* semi-transparent backdrop */
+  background: rgba(28, 26, 23, 0.5); /* semi-transparent backdrop */
   display: flex;
   justify-content: center;
   align-items: center;
@@ -575,12 +575,12 @@
 
 /* MODAL CONTAINER */
 .review-modal {
-  background: #fff;
+  background: #fffdf9;
   border-radius: 12px;
   padding: 30px;
   width: 100%;
   max-width: 500px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 8px 25px rgba(28, 26, 23, 0.2);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -593,7 +593,7 @@
   margin: 0;
   font-size: 22px;
   font-weight: 600;
-  color: #333;
+  color: #2f2b26;
   text-align: center;
 }
 
@@ -601,14 +601,14 @@
 .review-modal input[type="file"] {
   padding: 8px;
   border-radius: 6px;
-  border: 1px solid #ccc;
+  border: 1px solid #d4c9ba;
   font-size: 14px;
 }
 
 /* Display selected image */
 .review-modal p {
   font-size: 14px;
-  color: #333;
+  color: #2f2b26;
   text-align: center;
   margin: 5px 0 0 0;
 }
@@ -622,7 +622,7 @@
 
 .submit-review-btn {
   flex: 1;
-  background: #000;
+  background: #1c1a17;
   color: #fff;
   padding: 12px 0;
   border-radius: 8px;
@@ -634,13 +634,13 @@
 }
 
 .submit-review-btn:hover {
-  background: #000;
+  background: #1c1a17;
 }
 
 .cancel-review-btn {
   flex: 1;
-  background: #ccc;
-  color: #333;
+  background: #d4c9ba;
+  color: #2f2b26;
   padding: 12px 0;
   border-radius: 8px;
   font-weight: 600;
@@ -651,7 +651,7 @@
 }
 
 .cancel-review-btn:hover {
-  background: #b3b3b3;
+  background: #a39a90;
 }
 
 /* Stars in modal */
@@ -682,7 +682,7 @@
 
 .write-star {
   font-size: 30px;
-  color: gold;
+  color: #a67c52;
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -697,19 +697,19 @@
   padding: 15px;
   margin-top: 10px;
   border-radius: 8px;
-  border: 1px solid #ccc;
+  border: 1px solid #d4c9ba;
   font-family: inherit;
   font-size: 15px;
   line-height: 1.5;
 }
 .write-textarea:focus {
   outline: none;
-  border-color: #000;
+  border-color: #1c1a17;
   box-shadow: 0 0 0 3px rgba(255, 123, 0, 0.1);
 }
 /* X button to remove image */
 .selected-image-wrapper button.remove-image-btn {
-  background: #e74c3c;
+  background: #b3412e;
   color: #fff;
   border: none;
   border-radius: 50%;
@@ -724,11 +724,11 @@
 
 
 .selected-image-wrapper button.remove-image-btn:hover {
-  background: #c0392b;
+  background: #b3412e;
 }
 
   .order-actions-min .refund-btn {
-  background-color: #e74c3c;
+  background-color: #b3412e;
   color: white;
   border: none;
   padding: 6px 12px;
@@ -747,12 +747,12 @@
 
 /* Modal box */
 .refund-modal-box {
-  background-color: #fff;
+  background-color: #fffdf9;
   border-radius: 12px;
   width: 400px;
   max-width: 90%;
   padding: 20px;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  box-shadow: 0 5px 15px rgba(28, 26, 23,0.3);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -765,7 +765,7 @@
 
 .refund-modal-box .modal-sub {
   font-size: 12px;
-  color: #888;
+  color: #8a8178;
   margin-bottom: 2px;
 }
 
@@ -779,7 +779,7 @@
   width: 100%;
   height: 80px;
   padding: 10px;
-  border: 1px solid #ddd;
+  border: 1px solid #ddd3c5;
   border-radius: 8px;
   resize: none;
   font-size: 14px;

@@ -586,7 +586,7 @@ const updateQuantity = async (cart_id, variant_id, newQty) => {
               
               {!loadingVouchers && filteredVouchers.length === 0 && (
                 <div className="no-vouchers">
-                  <FaTicketAlt size={32} style={{ marginBottom: '12px', color: '#ddd' }} />
+                  <FaTicketAlt size={32} style={{ marginBottom: '12px', color: '#d4c9ba' }} />
                   <p>No vouchers available to claim at the moment</p>
                 </div>
               )}

@@ -4,6 +4,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 import "./prodpage.css";
 import Review from "./review.jsx";
+import { notify } from "./notify";
 
 export default function ProductPage({ setCartOpen, setLoginOpen }) {
   const { id } = useParams();
@@ -40,14 +41,14 @@ const handleAddToCart = async () => { // Remove the parameter
   const user_id = user?.userID;
 
   if (!token || !user_id) {
-    alert("Please login to add items to cart.");
+    notify("Please login to add items to cart.");
     setLoginOpen(true);
     return;
   }
 
   // Use the selectedVariant state, NOT product.variants?.[0]
   if (!selectedVariant) {
-    alert("Please select a variant (e.g., size) before adding to cart.");
+    notify("Please select a variant (e.g., size) before adding to cart.");
     return;
   }
 
@@ -61,7 +62,7 @@ const handleAddToCart = async () => { // Remove the parameter
       headers: { Authorization: `Bearer ${token}` }
     });
 
-    alert(response.data.message || "Added to cart!");
+    notify(response.data.message || "Added to cart!");
     window.dispatchEvent(new Event("cartUpdated"));
   } catch (err) {
     console.error("Error adding to cart:", err);
@@ -72,27 +73,27 @@ const handleAddToCart = async () => { // Remove the parameter
       switch (err.response.status) {
         case 400:
           // Stock limit error or other validation error
-          alert(err.response.data.message || "Not enough stock available");
+          notify(err.response.data.message || "Not enough stock available");
           break;
         case 401:
-          alert("Please login to add items to cart.");
+          notify("Please login to add items to cart.");
           setLoginOpen(true);
           break;
         case 404:
-          alert("Product not found. It may have been removed.");
+          notify("Product not found. It may have been removed.");
           break;
         case 500:
-          alert("Server error. Please try again later.");
+          notify("Server error. Please try again later.");
           break;
         default:
-          alert("Failed to add to cart. Please try again.");
+          notify("Failed to add to cart. Please try again.");
       }
     } else if (err.request) {
       // Request was made but no response received
-      alert("Network error. Please check your connection.");
+      notify("Network error. Please check your connection.");
     } else {
       // Something else happened
-      alert("Failed to add to cart. Please try again.");
+      notify("Failed to add to cart. Please try again.");
     }
   }
 };
@@ -103,14 +104,14 @@ const handleAddToCart = async () => { // Remove the parameter
     const user_id = user?.userID; // <-- add this line
 
     if (!user?.userID || !token) {
-      alert("Please login first.");
+      notify("Please login first.");
        setLoginOpen(true);
       return;
     }
 
 
     if (!selectedVariant) {
-      alert("Please select a variant before buying.");
+      notify("Please select a variant before buying.");
       return;
     }
 

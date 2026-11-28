@@ -4,6 +4,7 @@ import "./OrderTabs.css";
 import { FaCreditCard, FaShippingFast, FaTruck, FaBoxOpen, FaCheckCircle, FaStar, FaChevronRight} from "react-icons/fa";
 import UserSidebar from "./usersidebar";
 import axios from "axios";
+import { notify } from "./notify";
 const statusFilters = [
   { key: "all", label: "ALL ORDERS" },
   { key: "toPay", label: "TO PAY" },
@@ -129,16 +130,16 @@ useEffect(() => {
 
   const getStatusColor = (status) => {
     const colors = {
-      toPay: "#e74c3c",
-      toShip: "#3498db",
-      toReceive: "#f39c12",
-      cancelled: "#95a5a6",
-      completed: "#2ecc71",
-      rate: "#9b59b6",
-      refunded: "#4a0c2cff", // purple for refunded
-
+      // Gild + Grove palette
+      toPay: "#1c1a17",     // ink — primary action
+      toShip: "#8a8178",    // taupe — waiting
+      toReceive: "#a67c52", // bronze
+      cancelled: "#a39a90", // muted
+      completed: "#5b7a5a", // sage
+      rate: "#a67c52",      // bronze
+      refunded: "#4a453f",  // soft ink
     };
-    return colors[status] || "#999";
+    return colors[status] || "#8a8178";
   };
 
   const getStatusIcon = (status) => {
@@ -182,7 +183,7 @@ useEffect(() => {
 
 
 const submitRefund = async () => {
-  if (!refundReason.trim()) return alert("Please provide a reason for refund.");
+  if (!refundReason.trim()) return notify("Please provide a reason for refund.");
 
   try {
     const res = await axios.post(
@@ -196,7 +197,7 @@ const submitRefund = async () => {
     );
 
     if (res.data.success) {
-      alert("Refund requested successfully!");
+      notify("Refund requested successfully!");
       setOrders(prev =>
         prev.map(o => ({
           ...o,
@@ -213,11 +214,11 @@ const submitRefund = async () => {
       setRefundOrder(null);
       setRefundReason("");
     } else {
-      alert(res.data.message || "Failed to request refund.");
+      notify(res.data.message || "Failed to request refund.");
     }
   } catch (err) {
     console.error(err);
-    alert("Error requesting refund.");
+    notify("Error requesting refund.");
   }
 };
   
@@ -243,19 +244,19 @@ const submitRefund = async () => {
     try {
       await axios.post(`http://localhost:8800/api/ordercustomer/card-pay/${selectedOrder.orderID}`);
       setShowCardModal(false);
-      alert("Payment processed successfully!");
+      notify("Payment processed successfully!");
       setOrders(prev =>
         prev.map(o => o.orderID === selectedOrder.orderID ? { ...o, status: "paid" } : o)
       );
       setSelectedOrder(null);
     } catch (err) {
       console.error("Card payment failed:", err);
-      alert("Failed to process card payment.");
+      notify("Failed to process card payment.");
     }
   };
 
   const handleWalletProceed = async () => {
-    if (!selectedOrder || !phoneInput) return alert("Enter your phone number");
+    if (!selectedOrder || !phoneInput) return notify("Enter your phone number");
     try {
       await axios.post(
         `http://localhost:8800/api/ordercustomer/send-otp/${selectedOrder.orderID}`,
@@ -266,14 +267,14 @@ const submitRefund = async () => {
       setShowOtpModal(true);
     } catch (err) {
       console.error("Wallet OTP failed:", err);
-      alert("Failed to send OTP.");
+      notify("Failed to send OTP.");
     }
   };
 
   const confirmOtpPayment = async () => {
-    if (!selectedOrder) return alert("No order selected");
-    if (otpInput.length !== 4) return alert("Enter the 4-digit OTP");
-    if (!phoneInput) return alert("Phone number missing");
+    if (!selectedOrder) return notify("No order selected");
+    if (otpInput.length !== 4) return notify("Enter the 4-digit OTP");
+    if (!phoneInput) return notify("Phone number missing");
 
     try {
       const res = await axios.post(
@@ -283,15 +284,15 @@ const submitRefund = async () => {
       );
       const data = res.data;
       if (data.success) {
-        alert(data.message || "Payment confirmed!");
+        notify(data.message || "Payment confirmed!");
         setOrders(prev =>
           prev.map(o => o.orderID === selectedOrder.orderID ? { ...o, status: "paid" } : o)
         );
         closeAllModals();
-      } else alert(data.message || "OTP verification failed.");
+      } else notify(data.message || "OTP verification failed.");
     } catch (err) {
       console.error("OTP verification failed:", err);
-      alert("OTP verification failed.");
+      notify("OTP verification failed.");
     }
   };
 
@@ -325,16 +326,16 @@ const submitRefund = async () => {
       const res = await axios.post(`http://localhost:8800/api/ordercustomer/complete-order/${order.orderID}`);
       const data = res.data;
       if (data.success) {
-        alert(data.message || "Order marked as completed!");
+        notify(data.message || "Order marked as completed!");
         setOrders(prev =>
           prev.map(o => o.orderID === order.orderID ? { ...o, status: "completed" } : o)
         );
       } else {
-        alert(data.message || "Failed to complete order.");
+        notify(data.message || "Failed to complete order.");
       }
     } catch (err) {
       console.error(err);
-      alert("Failed to complete order.");
+      notify("Failed to complete order.");
     }
   };
 
@@ -401,7 +402,7 @@ const toBase64 = (file) => {
 
   const handleSubmitReview = async () => {
   if (writeRating === 0 || comment.trim() === "") {
-    alert("Please provide rating and comment.");
+    notify("Please provide rating and comment.");
     return;
   }
 
@@ -433,7 +434,7 @@ const toBase64 = (file) => {
       { headers: { "Content-Type": "application/json" } }
     );
 
-    alert("Review submitted!");
+    notify("Review submitted!");
 
     // Reset modal inputs
     setWriteRating(0);
@@ -443,7 +444,7 @@ const toBase64 = (file) => {
 
   } catch (err) {
     console.error("Error submitting review:", err.response || err);
-    alert("Failed to submit review");
+    notify("Failed to submit review");
   }
 };
 const getOrderRefundStatus = (order) => {
@@ -558,7 +559,7 @@ const getOrderRefundStatus = (order) => {
                             <button
                               className="refund-btn"
                               disabled
-                              style={{ backgroundColor: "#000000ff" }}
+                              style={{ backgroundColor: "#1c1a17" }}
                             >
                               REFUNDED
                             </button>
@@ -569,7 +570,7 @@ const getOrderRefundStatus = (order) => {
                             <button
                               className="refund-btn"
                               disabled
-                              style={{ backgroundColor: "#f39c12" }}
+                              style={{ backgroundColor: "#a67c52" }}
                             >
                               REFUND PENDING
                             </button>
@@ -578,7 +579,7 @@ const getOrderRefundStatus = (order) => {
                         return (
                           <button
                             className="refund-btn"
-                            style={{ backgroundColor: "#e74c3c" }}
+                            style={{ backgroundColor: "#b3412e" }}
                             onClick={() => handleRefund(order)}
                           >
                             REQUEST REFUND

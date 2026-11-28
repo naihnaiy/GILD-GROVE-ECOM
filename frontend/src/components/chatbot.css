@@ -1,16 +1,16 @@
 .chatbot {
   width: 320px;
-  border: 1px solid #ddd;
+  border: 1px solid #ddd3c5;
   border-radius: 12px;
   overflow: hidden;
-  font-family: Arial;
+  font-family: "Montserrat", sans-serif;
 }
 
 .chat-window {
   height: 300px;
   padding: 10px;
   overflow-y: auto;
-  background: #f9f9f9;
+  background: #f6f1e9;
 }
 
 .msg {
@@ -21,18 +21,18 @@
 }
 
 .msg.bot {
-  background: #eee;
+  background: #e8dfd2;
 }
 
 .msg.user {
-  background: #000;
+  background: #1c1a17;
   color: white;
   margin-left: auto;
 }
 
 .chat-input {
   display: flex;
-  border-top: 1px solid #ddd;
+  border-top: 1px solid #ddd3c5;
 }
 
 .chat-input input {
@@ -44,7 +44,7 @@
 .chat-input button {
   border: none;
   padding: 10px 14px;
-  background: black;
+  background: #1c1a17;
   color: white;
   cursor: pointer;
 }

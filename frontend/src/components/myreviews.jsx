@@ -10,6 +10,7 @@ import {
   FaChevronDown,
   FaChevronUp,
 } from "react-icons/fa";
+import { notify, confirmDialog } from "./notify";
 
 export default function MyReviews() {
   const [userID, setUserID] = useState(null);
@@ -54,7 +55,7 @@ export default function MyReviews() {
         setReviews(res.data);
       } catch (err) {
         console.error(err);
-        alert("Failed to fetch reviews.");
+        notify("Failed to fetch reviews.");
       }
     };
     fetchReviews();
@@ -81,16 +82,16 @@ export default function MyReviews() {
 
   // --- DELETE REVIEW ---
   const handleDeleteReview = async (reviewID) => {
-    if (!window.confirm("Are you sure you want to delete this review?")) return;
+    if (!(await confirmDialog("Delete this review? This can't be undone.", { confirmLabel: "Delete", danger: true }))) return;
 
     try {
       await axios.delete(`http://localhost:8800/api/reviews/delete-review/${reviewID}`);
       setReviews(reviews.filter((r) => r.reviewID !== reviewID));
       setActiveMenu(null);
-      alert("Review deleted successfully!");
+      notify("Review deleted successfully!");
     } catch (err) {
       console.error(err);
-      alert("Failed to delete review.");
+      notify("Failed to delete review.");
     }
   };
 
@@ -116,7 +117,7 @@ const handleEditReview = (review) => {
 
   // Validate rating and comment
   if (editRating === 0 || editComment.trim() === "") {
-    alert("Please provide rating and comment.");
+    notify("Please provide rating and comment.");
     return;
   }
 
@@ -165,10 +166,10 @@ const handleEditReview = (review) => {
     setImage(null);
     setRemoveExistingImage(false);
 
-    alert("Review updated successfully!");
+    notify("Review updated successfully!");
   } catch (err) {
     console.error("Failed to update review:", err);
-    alert("Failed to update review");
+    notify("Failed to update review");
   }
 };
 

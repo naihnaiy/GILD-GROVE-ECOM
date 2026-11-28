@@ -24,8 +24,12 @@ import ShopPage from "./components/shop.jsx";
 import CategoryManagement from "./components/admin/admin_category.jsx";
 import UserManagement from "./components/admin/admin_user.jsx";
 import Chatbot from "./components/chatbot.jsx";
+import Messages from "./components/messages.jsx";
+import Toaster from "./components/Toaster.jsx";
 import AdminVouchers from "./components/admin/voucher.jsx";
 import BlogPage from "./components/Blog.jsx";
+import "./client.css"; // brand fonts for customer pages — keep these imports last
+import "./client-theme.css"; // brand finish for customer pages (cards, buttons, sidebar)
 function App() {
 const [cartOpen, setCartOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false); 
@@ -60,7 +64,7 @@ const hideNavbarRoutes = [
 const showNavbar = !hideNavbarRoutes.includes(location.pathname);
 
 return (
-<>
+<div className={showNavbar ? "gg-client" : undefined}>
 {showNavbar && <Navbar setCartOpen={setCartOpen} />}
   <Routes>
     <Route path="/" element={<HomePage />} />
@@ -85,6 +89,7 @@ return (
     <Route path="/category" element={<CategoryManagement />} />
     <Route path="/user" element={<UserManagement />} />
     <Route path="/chatbot" element={<Chatbot />} />
+    <Route path="/messages" element={<Messages />} />
     <Route path="/voucher" element={<AdminVouchers />} />
     <Route path="/blog/:id" element={<BlogPage />} />
   </Routes>
@@ -96,7 +101,8 @@ return (
     </>
   )}
    {loginOpen && <Login isOpen={loginOpen} onClose={() => setLoginOpen(false)} />}
-</>
+   <Toaster />
+</div>
 );
 }
 

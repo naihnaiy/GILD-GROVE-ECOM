@@ -1,0 +1,27 @@
+/* ==========================================================
+   GILD + GROVE — brand typography for every customer page.
+   App.js wraps customer routes in .gg-client (admin pages are excluded).
+   Fonts are loaded in public/index.html.
+
+   Selectors use :where() (zero specificity) and this file is imported last,
+   so it replaces the old "* { font-family: ... }" rules but never overrides
+   a component's own class-based styling (e.g. serif captions or italics).
+   ========================================================== */
+
+.gg-client {
+  --gg-font-serif: "Cormorant Garamond", "Times New Roman", serif;
+  --gg-font-sans: "Montserrat", -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--gg-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Body text: Montserrat everywhere */
+:where(.gg-client *) {
+  font-family: var(--gg-font-sans);
+}
+
+/* Headings: Cormorant Garamond, the same serif as the landing page and shop */
+:where(.gg-client) :is(h1, h2, h3) {
+  font-family: var(--gg-font-serif);
+  letter-spacing: 0.005em;
+}

@@ -1,0 +1,437 @@
+/* ==========================================================
+   GILD + GROVE — finishing layer for the customer pages
+   (product, cart, checkout, orders, order tracking, profile, reviews, blog).
+
+   Colours were already moved to the brand palette inside each page's CSS.
+   This file only adds the shared finish: cream page background, quieter
+   cards, serif section titles and calmer buttons. Every rule is scoped to
+   .gg-client (customer routes in App.js), so admin pages are untouched.
+   ========================================================== */
+
+.gg-client {
+  --c-paper: #fbf8f3;
+  --c-cream: #f6f1e9;
+  --c-sand: #ece3d6;
+  --c-card: #fffdf9;
+  --c-ink: #1c1a17;
+  --c-ink-soft: #4a453f;
+  --c-muted: #8a8178;
+  --c-bronze: #a67c52;
+  --c-line: #e8dfd2;
+  --c-serif: "Cormorant Garamond", "Times New Roman", serif;
+
+  min-height: 100vh;
+  background: var(--c-paper);
+  color: var(--c-ink);
+}
+
+/* ---------- Page roots: let the cream paper show through ---------- */
+.gg-client :is(
+  .product-page-container,
+  .checkout-container,
+  .user-page-container,
+  .order-container,
+  .profile-page,
+  .review-page,
+  .blog-page
+) {
+  background: transparent;
+}
+
+/* ---------- Cards: soft warm surface, hairline border, small radius ---------- */
+.gg-client :is(
+  .checkout-card,
+  .profile-sidebar,
+  .user-content-area,
+  .profile-main,
+  .reviews-content-my,
+  .detail-box,
+  .order-card,
+  .review-card,
+  .modal-box,
+  .payment-modal-box,
+  .refund-modal-box,
+  .wallet-modal-box
+) {
+  background: var(--c-card);
+  border: 1px solid var(--c-line);
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(28, 26, 23, 0.03);
+}
+
+.gg-client .order-card { transition: border-color 0.25s ease, box-shadow 0.25s ease; }
+.gg-client .order-card:hover { border-color: #d4c9ba; box-shadow: 0 10px 28px -18px rgba(28, 26, 23, 0.35); }
+
+/* ---------- Section titles → serif, like the rest of the site ---------- */
+.gg-client :is(.section-title, .order-title, .modal-title, .reviews-header-my h2, .cart-header h2, .cart-header h3) {
+  font-family: var(--c-serif);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.gg-client .checkout-card .section-title { font-size: 26px; }
+.gg-client .section-title::before { background: var(--c-bronze) !important; }
+
+/* Product page */
+.gg-client .product-page-container h1,
+.gg-client .product-page-container h2:first-of-type { font-weight: 500; }
+
+/* ---------- User sidebar (profile / orders / reviews) ---------- */
+/* The admin sidebar shares the .nav-item class; undo its teal glow + slide */
+.gg-client .profile-sidebar .nav-item {
+  border-radius: 2px;
+  transform: none;
+  box-shadow: none;
+  letter-spacing: 0.02em;
+}
+/* Selected item: soft sand with a bronze edge (no heavy black block) */
+.gg-client .profile-sidebar .nav-item.active {
+  background: var(--c-cream);
+  color: var(--c-ink);
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--c-bronze);
+  transform: none;
+}
+.gg-client .profile-sidebar .nav-item.active .nav-icon { color: var(--c-bronze); }
+.gg-client .profile-sidebar .nav-item:hover:not(.active) { background: var(--c-paper); }
+.gg-client .profile-sidebar .nav-item.active::before { display: none; }
+.gg-client .profile-sidebar .user-avatar { border-color: var(--c-sand); }
+.gg-client .profile-sidebar .user-summary :is(h2, h3, h4, p:first-of-type) { font-family: var(--c-serif); }
+
+/* ---------- Orders: tabs become quiet pills ---------- */
+.gg-client .status-filters button,
+.gg-client .status-filters > * {
+  border-radius: 999px;
+  letter-spacing: 0.08em;
+}
+.gg-client .pay-btn {
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 10px;
+}
+
+/* ---------- Cart drawer ---------- */
+.gg-client .cart-container {
+  background: var(--c-paper);
+  border-left: 1px solid var(--c-line);
+  box-shadow: -30px 0 80px -40px rgba(28, 26, 23, 0.5);
+}
+.gg-client .cart-header .close-btn {
+  background: transparent;
+  color: var(--c-ink);
+  border: 1px solid var(--c-line);
+  box-shadow: none;
+}
+.gg-client .cart-header .close-btn:hover { background: var(--c-sand); }
+
+/* ---------- Primary buttons: same tone as the shop / sign-in ---------- */
+.gg-client :is(.checkout-btn, .confirm-btn, .place-order-btn, .buy-now-btn, .save-btn) {
+  border-radius: 2px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Inputs: warm white with hairline border */
+.gg-client :is(.checkout-card, .profile-main, .form-section) :is(input, select, textarea) {
+  background-color: #fff;
+  border-color: var(--c-line);
+  border-radius: 2px;
+}
+.gg-client :is(.checkout-card, .profile-main, .form-section) :is(input, select, textarea):focus {
+  border-color: var(--c-ink);
+  box-shadow: 0 0 0 3px rgba(166, 124, 82, 0.15);
+}
+
+/* Cream all the way to the bottom of short pages */
+body:has(.gg-client) { background: #fbf8f3; }
+
+/* ---------- Product page ---------- */
+.gg-client .product-page-container .main-image,
+.gg-client .product-page-container .thumbnail-img { border-radius: 4px; }
+.gg-client .product-page-container .prod-category {
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--c-bronze);
+}
+.gg-client .product-page-container .label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-ink-soft);
+}
+.gg-client .product-page-container :is(.add-cart-btn, .buy-now-btn) {
+  border-radius: 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.gg-client .product-page-container .add-cart-btn { background: transparent; border: 1px solid var(--c-ink); color: var(--c-ink); }
+.gg-client .product-page-container .add-cart-btn:hover { background: var(--c-ink); color: #fff; }
+.gg-client .product-page-container .buy-now-btn:hover { background: var(--c-bronze); border-color: var(--c-bronze); }
+
+/* ---------- Order tracking & profile: small h4 titles → serif ---------- */
+.gg-client .detail-box h4,
+.gg-client .upload-info h4 {
+  font-family: var(--c-serif);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.gg-client .detail-box h4 { font-size: 28px; }
+.gg-client .upload-info h4 { font-size: 24px; }
+
+/* ==========================================================
+   Phones: account pages (orders / profile / reviews) stack the
+   sidebar above the content instead of squeezing them side by side.
+   ========================================================== */
+@media (max-width: 820px) {
+  .gg-client :is(.profile-page, .review-page) {
+    height: auto;
+    overflow: visible !important;
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 0;
+    padding: 76px 16px 32px;
+    gap: 16px;
+  }
+  .gg-client :is(.user-page-container, .profile-container, .review-container-my) {
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 0;
+    padding: 76px 16px 32px;
+  }
+  .gg-client :is(.profile-container, .review-container-my) { padding: 0; width: 100%; height: auto; background: transparent; border: 0; box-shadow: none; }
+
+  .gg-client :is(.user-content-area, .profile-main, .reviews-content-my) {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Compact sidebar: avatar + name on one line, menu as scrolling pills */
+  .gg-client .profile-sidebar {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 14px;
+  }
+  .gg-client .profile-sidebar .user-summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    text-align: left;
+  }
+  .gg-client .profile-sidebar .avatar-container,
+  .gg-client .profile-sidebar .user-avatar { width: 48px; height: 48px; margin: 0; }
+  .gg-client .profile-sidebar .nav-menu {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .gg-client .profile-sidebar .nav-menu::-webkit-scrollbar { display: none; }
+  .gg-client .profile-sidebar .nav-item {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 8px 14px;
+    border: 1px solid var(--c-line);
+    border-radius: 999px;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  .gg-client .profile-sidebar .nav-item.active { box-shadow: none; border-color: var(--c-bronze); background: var(--c-cream); }
+}
+
+/* ---------- Profile page details ---------- */
+/* Edit (pencil) button: outlined instead of a black block */
+.gg-client .edit-pencil-btn {
+  background: transparent;
+  color: var(--c-ink);
+  border: 1px solid var(--c-line);
+  border-radius: 999px;
+  padding: 9px 11px;
+}
+.gg-client .edit-pencil-btn:hover { border-color: var(--c-ink); background: var(--c-cream); }
+
+/* Inputs & dropdowns: same height, text never clipped */
+.gg-client .profile-main .form-input {
+  height: auto;
+  min-height: 42px;
+  margin-top: 0;
+  padding: 9px 12px;
+  font-size: 14px;
+  line-height: 1.4;
+  background-color: #fff;
+}
+.gg-client .profile-main select.form-input { padding-right: 32px; }
+.gg-client .profile-main .input-with-icon .form-input { padding-left: 40px; }
+.gg-client .profile-main .form-input:disabled { background-color: var(--c-paper); color: var(--c-ink-soft); }
+
+/* Checkout: the Order Summary card ends level with the bottom of
+   "Mode of Payment". Its product list scrolls inside the card, while the
+   voucher, totals and Confirm Order stay pinned at the bottom. */
+.gg-client .checkout-row { align-items: stretch; }
+.gg-client .checkout-right { position: relative; min-height: 560px; }
+.gg-client .checkout-right .checkout-card {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.gg-client .order-items-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  margin-right: -10px;
+  padding-right: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: #d4c9ba transparent;
+}
+.gg-client .order-items-scroll::-webkit-scrollbar { width: 6px; }
+.gg-client .order-items-scroll::-webkit-scrollbar-thumb { background: #d4c9ba; border-radius: 999px; }
+.gg-client .checkout-right .order-summary-bottom { flex-shrink: 0; margin-top: 12px; }
+
+/* "Mode of Payment" now lives inside the left column (it used to be
+   positioned with a -145px margin hack that relied on the fixed height). */
+.gg-client .payment-section { width: auto; margin-top: 0; }
+
+/* Checkout on phones: stack the columns and the form fields */
+@media (max-width: 820px) {
+  .gg-client .checkout-container { margin: 64px auto 32px; padding: 16px; }
+  .gg-client .checkout-row { flex-direction: column; align-items: stretch; gap: 16px; }
+  .gg-client :is(.checkout-left, .checkout-right) { width: 100%; flex: none; }
+  .gg-client .checkout-right { min-height: 0; }
+  .gg-client .checkout-right .checkout-card { position: static; }
+  .gg-client .order-items-scroll { max-height: 420px; flex: none; }
+  .gg-client .checkout-card { padding: 18px; }
+  .gg-client .checkout-card .form-row { flex-direction: column; gap: 12px; }
+  .gg-client .checkout-card .form-row > * { width: 100%; flex: none; }
+  .gg-client .payment-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+}
+/* Soft fade at the bottom of the order list hints that it scrolls */
+.gg-client .order-items-scroll {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+          mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+  padding-bottom: 16px;
+}
+
+/* ==========================================================
+   Checkout fits the window on desktop: the page itself doesn't scroll,
+   only the product list inside Order Summary does.
+   (If the window is very short, the left column scrolls instead of the page.)
+   ========================================================== */
+@media (min-width: 821px) {
+  /* checkout.jsx adds this class while the checkout page is open */
+  html.gg-lock-scroll,
+  html.gg-lock-scroll body { overflow: hidden; height: 100%; }
+
+  .gg-client .checkout-container {
+    height: 100vh;
+    margin: 0 auto;
+    padding: 80px 20px 16px; /* 64px navbar + breathing room */
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  .gg-client .checkout-layout { height: 100%; }
+  .gg-client .checkout-row {
+    max-height: 100%;
+    margin-bottom: 0;
+  }
+  .gg-client .checkout-left {
+    max-height: calc(100vh - 96px);
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #d4c9ba transparent;
+  }
+}
+
+/* ==========================================================
+   Profile & reviews pages scroll normally on desktop
+   (their original CSS locked them to one screen: height:100vh + overflow:hidden,
+   which cut off the address fields). The sidebar stays in view while scrolling.
+   ========================================================== */
+@media (min-width: 821px) {
+  .gg-client :is(.profile-page, .review-page) {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible !important;
+    padding-bottom: 40px;
+  }
+  .gg-client .review-container-my { height: auto; min-height: calc(100vh - 120px); }
+  .gg-client :is(.profile-container, .review-container-my) { align-items: flex-start; }
+  .gg-client :is(.profile-container, .review-container-my) .profile-sidebar {
+    position: sticky;
+    top: 80px;
+    height: calc(100vh - 104px);
+    flex-shrink: 0;
+  }
+  .gg-client .profile-main { height: auto; overflow: visible; }
+}
+
+/* ---------- Account & Security ---------- */
+.gg-client .gg-account-section { margin-top: 8px; }
+.gg-client .gg-account-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 20px;
+  border: 1px solid var(--c-line);
+  border-radius: 4px;
+  background: #fff;
+}
+.gg-client .gg-account-row + .gg-account-row { margin-top: 12px; }
+.gg-client .gg-account-row-text { min-width: 0; }
+.gg-client .gg-account-row .gg-account-row-title {
+  margin: 0 0 4px;
+  font-family: var(--c-serif);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--c-ink);
+}
+.gg-client .gg-account-row .gg-account-row-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--c-muted);
+}
+.gg-client .gg-account-btn {
+  flex-shrink: 0;
+  padding: 11px 20px;
+  border: 1px solid var(--c-ink);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-ink);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.gg-client .gg-account-btn:hover { background: var(--c-ink); color: #fff; }
+
+/* Danger zone */
+.gg-client .gg-account-row--danger {
+  border-color: rgba(179, 65, 46, 0.3);
+  background: #fdf6f4;
+}
+.gg-client .gg-account-row--danger .gg-account-row-title { color: #b3412e; }
+.gg-client .gg-account-btn--danger { border-color: #b3412e; color: #b3412e; }
+.gg-client .gg-account-btn--danger:hover { background: #b3412e; color: #fff; }
+
+@media (max-width: 600px) {
+  .gg-client .gg-account-row { flex-direction: column; align-items: flex-start; gap: 14px; }
+}

@@ -4,6 +4,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import locationData from "./location.json";
 import { FaTicketAlt, FaCheck, FaTag, FaShippingFast } from "react-icons/fa";
+import { notify } from "./notify";
 
 const CheckoutPage = () => {
   const location = useLocation();
@@ -31,6 +32,13 @@ const CheckoutPage = () => {
   const [voucherCode, setVoucherCode] = useState("");
   const [voucherError, setVoucherError] = useState("");
   const [loadingVouchers, setLoadingVouchers] = useState(false);
+
+  // Checkout only: the page fits the window and doesn't scroll (see client-theme.css).
+  // The class is removed again when leaving checkout, so other pages scroll normally.
+  useEffect(() => {
+    document.documentElement.classList.add("gg-lock-scroll");
+    return () => document.documentElement.classList.remove("gg-lock-scroll");
+  }, []);
 
   useEffect(() => {
     if (location.state?.productVoucher) {
@@ -238,7 +246,7 @@ try {
     // Validate stock before placing the order
     for (const item of items) {
       if (item.stock !== undefined && item.quantity > item.stock) {
-        alert(`❌ Insufficient stock for "${item.name}". Available: ${item.stock}`);
+        notify(`❌ Insufficient stock for "${item.name}". Available: ${item.stock}`);
         setSubmitting(false);
         return; // Stop the order
       }
@@ -499,29 +507,56 @@ const isVoucherEligible = (voucher) => {
                 </button>
               </div>
             </div>
+
+          {/* Payment Section */}
+          <div className="payment-section">
+            <div className="checkout-card">
+              <h5 className="section-title">Mode of Payment</h5>
+              <div className="payment-options">
+                {["cod", "card", "gcash", "maya"].map(method => (
+                  <div className="payment-option" key={method}>
+                    <input
+                      className="payment-radio"
+                      type="radio"
+                      name="paymentMethod"
+                      id={method}
+                      checked={selectedPayment === method}
+                      onChange={() => setSelectedPayment(method)}
+                    />
+                    <label className="payment-label" htmlFor={method}>
+                      {method === "cod" ? "Cash on Delivery" :
+                       method === "card" ? "Credit/Debit Card" : method.toUpperCase()}
+                    </label>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
           </div>
 
           {/* RIGHT - Order Summary */}
           <div className="checkout-right">
             <div className="checkout-card">
               <h4 className="section-title">Order Summary</h4>
-              {items.length === 0 && <p>Your cart is empty.</p>}
-              {items.map((item, index) => (
-                <div className="product-item" key={index}>
-                  <img className="product-image" src={item.image} alt={item.name} />
-                  <div className="product-details">
-                    <p className="product-name">{item.name}</p>
-                    {item.color && <p className="product-attribute">Color: {item.color}</p>}
-                    {item.size && <p className="product-attribute">Size: {item.size}</p>}
-                    <p className="product-price">{formatCurrency(item.price)}</p>
+              <div className="order-items-scroll">
+                {items.length === 0 && <p>Your cart is empty.</p>}
+                {items.map((item, index) => (
+                  <div className="product-item" key={index}>
+                    <img className="product-image" src={item.image} alt={item.name} />
+                    <div className="product-details">
+                      <p className="product-name">{item.name}</p>
+                      {item.color && <p className="product-attribute">Color: {item.color}</p>}
+                      {item.size && <p className="product-attribute">Size: {item.size}</p>}
+                      <p className="product-price">{formatCurrency(item.price)}</p>
+                    </div>
+                    <div className="quantity-control">
+                      <button className="qty-btn-left" onClick={() => handleQuantityChange(index, -1)}>-</button>
+                      <span className="qty-number">{item.quantity}</span>
+                      <button className="qty-btn-right" onClick={() => handleQuantityChange(index, 1)}>+</button>
+                    </div>
                   </div>
-                  <div className="quantity-control">
-                    <button className="qty-btn-left" onClick={() => handleQuantityChange(index, -1)}>-</button>
-                    <span className="qty-number">{item.quantity}</span>
-                    <button className="qty-btn-right" onClick={() => handleQuantityChange(index, 1)}>+</button>
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
               
               <div className="order-summary-bottom">
                 {/* Compact Voucher Trigger Section */}
@@ -626,30 +661,6 @@ const isVoucherEligible = (voucher) => {
           </div>
         </div>
 
-        {/* Payment Section */}
-        <div className="payment-section">
-          <div className="checkout-card">
-            <h5 className="section-title">Mode of Payment</h5>
-            <div className="payment-options">
-              {["cod", "card", "gcash", "maya"].map(method => (
-                <div className="payment-option" key={method}>
-                  <input
-                    className="payment-radio"
-                    type="radio"
-                    name="paymentMethod"
-                    id={method}
-                    checked={selectedPayment === method}
-                    onChange={() => setSelectedPayment(method)}
-                  />
-                  <label className="payment-label" htmlFor={method}>
-                    {method === "cod" ? "Cash on Delivery" :
-                     method === "card" ? "Credit/Debit Card" : method.toUpperCase()}
-                  </label>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
       </div>
 
       {/* Voucher Modal */}
@@ -720,7 +731,7 @@ const isVoucherEligible = (voucher) => {
               
               {!loadingVouchers && filteredVouchers.length === 0 && (
                 <div className="no-vouchers">
-                  <FaTicketAlt size={32} style={{ marginBottom: '12px', color: '#ddd' }} />
+                  <FaTicketAlt size={32} style={{ marginBottom: '12px', color: '#d4c9ba' }} />
                   <p>No vouchers available to claim at the moment</p>
                 </div>
               )}

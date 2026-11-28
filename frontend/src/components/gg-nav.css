@@ -1,0 +1,282 @@
+/* ==========================================================
+   GILD + GROVE — Navbar (luxury editorial)
+   Classes are prefixed gg-nav so they never collide with Bootstrap
+   (.navbar, .nav-link, .dropdown-menu) or the sidebars.
+   ========================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap");
+
+.gg-nav {
+  --gg-paper: #fbf8f3;
+  --gg-ink: #1c1a17;
+  --gg-muted: #8a8178;
+  --gg-bronze: #a67c52;
+  --gg-bronze-light: #d9b98f;
+  --gg-line: rgba(28, 26, 23, 0.12);
+  --gg-fg: var(--gg-ink);
+
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 1000;
+  background: rgba(251, 248, 243, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--gg-line);
+  color: var(--gg-fg);
+  transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+}
+
+.gg-nav,
+.gg-nav * { font-family: "Montserrat", -apple-system, "Segoe UI", sans-serif; box-sizing: border-box; }
+
+.gg-nav--transparent {
+  --gg-fg: #fff;
+  background: transparent;
+  backdrop-filter: none;
+  border-bottom-color: rgba(255, 255, 255, 0.18);
+}
+
+.gg-nav-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 56px);
+}
+
+/* ---------- Links ---------- */
+.gg-nav-left,
+.gg-nav-right {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.4vw, 36px);
+  flex: 1;
+}
+.gg-nav-right { justify-content: flex-end; gap: clamp(16px, 2vw, 28px); }
+
+.gg-nav .gg-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gg-fg);
+  text-decoration: none;
+  cursor: pointer;
+}
+.gg-nav .gg-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+.gg-nav .gg-nav-link:hover::after,
+.gg-nav .gg-nav-link.active::after { transform: scaleX(1); }
+.gg-nav .gg-nav-link--btn::after { right: 18px; }
+.gg-nav .gg-nav-signin::after { right: 0; }
+
+.gg-nav-chev { font-size: 13px; transition: transform 0.3s ease; }
+.gg-nav-link.is-open .gg-nav-chev { transform: rotate(180deg); }
+
+/* ---------- Dropdown ---------- */
+.gg-nav-dropdown { position: relative; }
+
+.gg-nav-menu {
+  position: absolute;
+  top: calc(100% + 18px);
+  left: -20px;
+  min-width: 200px;
+  padding: 10px 0;
+  background: var(--gg-paper);
+  border: 1px solid var(--gg-line);
+  box-shadow: 0 18px 40px -20px rgba(28, 26, 23, 0.35);
+  animation: gg-drop 0.25s ease both;
+}
+@keyframes gg-drop {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.gg-nav .gg-nav-menu-item {
+  display: block;
+  padding: 10px 20px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 19px;
+  color: var(--gg-ink);
+  text-decoration: none;
+  transition: color 0.2s ease, padding-left 0.3s ease;
+}
+.gg-nav .gg-nav-menu-item:hover { color: var(--gg-bronze); padding-left: 26px; }
+.gg-nav .gg-nav-menu-item--all {
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--gg-line);
+  font-family: "Montserrat", sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* ---------- Wordmark ---------- */
+.gg-nav .gg-nav-logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: var(--gg-fg);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.gg-nav .gg-nav-logo em {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gg-bronze);
+  padding: 0 0.04em;
+}
+.gg-nav--transparent .gg-nav-logo em { color: var(--gg-bronze-light); }
+
+/* ---------- Right side ---------- */
+.gg-nav .gg-nav-join {
+  padding: 9px 20px;
+  background: transparent;
+  cursor: pointer;
+  border: 1px solid var(--gg-fg);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gg-fg);
+  text-decoration: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.gg-nav .gg-nav-join:hover { background: var(--gg-ink); border-color: var(--gg-ink); color: #fff; }
+.gg-nav--transparent .gg-nav-join:hover { background: #fff; border-color: #fff; color: var(--gg-ink); }
+
+.gg-nav-account,
+.gg-nav-cart {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--gg-fg);
+  cursor: pointer;
+}
+.gg-nav-account svg,
+.gg-nav-cart svg { font-size: 19px; }
+.gg-nav-account-name {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.gg-nav-account:hover,
+.gg-nav-cart:hover { color: var(--gg-bronze); }
+
+.gg-nav-cart-count {
+  position: absolute;
+  top: -2px;
+  right: -9px;
+  display: grid;
+  place-items: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--gg-bronze);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.gg-nav-burger {
+  display: none;
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: var(--gg-fg);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.gg-nav button:focus-visible,
+.gg-nav a:focus-visible { outline: 2px solid var(--gg-bronze); outline-offset: 4px; }
+
+/* ---------- Mobile menu ---------- */
+.gg-nav-mobile {
+  display: none;
+  flex-direction: column;
+  padding: 8px clamp(20px, 4vw, 56px) 24px;
+  background: var(--gg-paper);
+  border-top: 1px solid var(--gg-line);
+  animation: gg-drop 0.25s ease both;
+}
+.gg-nav .gg-nav-mobile-link {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--gg-line);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 24px;
+  color: var(--gg-ink);
+  text-decoration: none;
+}
+.gg-nav .gg-nav-mobile-link--sub { font-size: 20px; padding-left: 14px; }
+.gg-nav-mobile-label {
+  margin: 18px 0 4px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gg-muted);
+}
+.gg-nav-mobile-actions { display: flex; gap: 10px; margin-top: 22px; }
+.gg-nav .gg-nav-mobile-btn {
+  flex: 1;
+  padding: 13px;
+  border: 1px solid var(--gg-ink);
+  background: transparent;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gg-ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+.gg-nav .gg-nav-mobile-btn--solid { background: var(--gg-ink); color: #fff; }
+
+@media (max-width: 900px) {
+  .gg-nav-burger { display: inline-flex; }
+  .gg-nav .gg-nav-left .gg-nav-link,
+  .gg-nav-dropdown,
+  .gg-nav .gg-nav-signin,
+  .gg-nav .gg-nav-join,
+  .gg-nav-account-name { display: none; }
+  .gg-nav-mobile { display: flex; }
+  .gg-nav .gg-nav-logo { font-size: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gg-nav *, .gg-nav *::before, .gg-nav *::after { transition: none !important; animation: none !important; }
+}

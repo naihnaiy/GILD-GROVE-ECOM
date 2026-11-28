@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { FiUser, FiBox, FiHeart, FiStar, FiHelpCircle, FiMessageCircle, FiLogOut,} from "react-icons/fi";
 import "./usersidebar.css";
+import { notify } from "./notify";
 
 export default function UserSidebar() {
   const [showModal, setShowModal] = useState(false);
@@ -86,7 +87,7 @@ export default function UserSidebar() {
     navigate("/");
   } catch (err) {
     console.error("Logout error:", err);
-    alert(err.message || "Logout failed");
+    notify(err.message || "Logout failed");
   }
 };
 

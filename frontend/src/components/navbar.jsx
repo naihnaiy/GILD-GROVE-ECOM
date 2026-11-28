@@ -1,162 +1,202 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Link, useNavigate, useLocation } from "react-router-dom";
-import { FiShoppingBag } from "react-icons/fi";
-import { FaUserCircle } from "react-icons/fa";
+import { Link, NavLink, useNavigate, useLocation } from "react-router-dom";
+import { FiShoppingBag, FiUser, FiChevronDown, FiMenu, FiX } from "react-icons/fi";
 import Login from "./Login";
+import Register from "./sign";
+// navbar.css is kept because the admin and user sidebars reuse some of its classes.
 import "./navbar.css";
+import "./gg-nav.css";
 import axios from "axios";
+
+const CATEGORY_LINKS = [
+  { label: "Perfume", value: "Perfume" },
+  { label: "Soap", value: "Soap" },
+  { label: "Body Mist", value: "Body Mist" },
+  { label: "Scrub", value: "Scrub" },
+];
 
 export default function Navbar({ setCartOpen }) {
   const [user, setUser] = useState(null);
   const [scrolled, setScrolled] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
+  const [signupOpen, setSignupOpen] = useState(false);
+  const [cartCount, setCartCount] = useState(0);
+  const [categoryOpen, setCategoryOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const categoryRef = useRef(null);
   const navigate = useNavigate();
   const location = useLocation();
   const isHome = location.pathname === "/";
-  const [cartCount, setCartCount] = useState(0);
-  const [categoryOpen, setCategoryOpen] = useState(false);
-  const categoryRef = useRef(null);
 
-// In Navbar.js, update the first useEffect:
-useEffect(() => {
-  // Function to update user state from localStorage
-  const updateUserFromStorage = () => {
-    const storedUser = localStorage.getItem("user");
-    console.log("Navbar updating user from storage:", storedUser);
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
-    } else {
-      setUser(null); // Explicitly set to null when no user
-    }
-  };
+  // Keep user in sync with localStorage (Login dispatches "userUpdated")
+  useEffect(() => {
+    const updateUserFromStorage = () => {
+      const storedUser = localStorage.getItem("user");
+      setUser(storedUser ? JSON.parse(storedUser) : null);
+    };
+    updateUserFromStorage();
+    window.addEventListener("userUpdated", updateUserFromStorage);
+    return () => window.removeEventListener("userUpdated", updateUserFromStorage);
+  }, []);
 
-  // Initial load
-  updateUserFromStorage();
-
-  // Event listener for updates
-  window.addEventListener("userUpdated", updateUserFromStorage);
-  
-  // Cleanup
-  return () => window.removeEventListener("userUpdated", updateUserFromStorage);
-}, []);
-  // Fetch cart count if user exists
+  // Cart count (cart/checkout dispatch "cartUpdated")
   useEffect(() => {
     const fetchCartCount = async () => {
-      const token = localStorage.getItem("token");
-      const user = JSON.parse(localStorage.getItem("user"));
-      const user_id = user?.userID;
+      const stored = JSON.parse(localStorage.getItem("user") || "null");
+      const user_id = stored?.userID;
       if (!user_id) return setCartCount(0);
-
       try {
-        const { data } = await axios.get(
-          `http://localhost:8800/api/cart/retrive-cart/${user_id}`,
-          { headers: { Authorization: `Bearer ${token}` } }
-        );
-
-        const totalQuantity = Array.isArray(data)
-          ? data.reduce((acc, item) => acc + (item.quantity || 0), 0)
-          : 0;
-
-        setCartCount(totalQuantity);
+        const { data } = await axios.get(`http://localhost:8800/api/cart/retrive-cart/${user_id}`);
+        const total = Array.isArray(data) ? data.reduce((acc, item) => acc + (item.quantity || 0), 0) : 0;
+        setCartCount(total);
       } catch (err) {
         console.error("Failed to fetch cart:", err);
         setCartCount(0);
       }
     };
-
     fetchCartCount();
-    const handleCartUpdate = () => fetchCartCount();
-    window.addEventListener("cartUpdated", handleCartUpdate);
-    return () => window.removeEventListener("cartUpdated", handleCartUpdate);
+    window.addEventListener("cartUpdated", fetchCartCount);
+    return () => window.removeEventListener("cartUpdated", fetchCartCount);
   }, [user]);
 
-  // Scroll effect
+  // Transparent over the home hero until the page scrolls
   useEffect(() => {
-    if (!isHome) return;
+    if (!isHome) {
+      setScrolled(false);
+      return;
+    }
     const handleScroll = () => setScrolled(window.scrollY > 50);
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, [isHome]);
 
-  // Click outside for category dropdown
+  // Close menus on route change
+  useEffect(() => {
+    setMenuOpen(false);
+    setCategoryOpen(false);
+  }, [location.pathname, location.search]);
+
+  // Click outside closes the category dropdown
   useEffect(() => {
     const handleClickOutside = (e) => {
-      if (categoryRef.current && !categoryRef.current.contains(e.target)) {
-        setCategoryOpen(false);
-      }
+      if (categoryRef.current && !categoryRef.current.contains(e.target)) setCategoryOpen(false);
     };
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
-const handleUserUpdate = () => {
-  const updatedUser = localStorage.getItem("user");
-  console.log("Navbar user update:", updatedUser);
-  if (updatedUser) setUser(JSON.parse(updatedUser));
-  else setUser(null);
-};
+
+  const transparent = isHome && !scrolled && !menuOpen;
+  const shopLink = (value) => `/shop?category=${encodeURIComponent(value)}`;
 
   return (
     <>
-      <nav className={`navbar ${isHome ? "navbar-home" : ""} ${scrolled ? "navbar-scrolled" : ""}`}>
-        <div className="nav-container">
+      <nav className={`gg-nav ${transparent ? "gg-nav--transparent" : ""}`} aria-label="Main">
+        <div className="gg-nav-inner">
+          {/* LEFT */}
+          <div className="gg-nav-left">
+            <button
+              type="button"
+              className="gg-nav-burger"
+              onClick={() => setMenuOpen((o) => !o)}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+            >
+              {menuOpen ? <FiX /> : <FiMenu />}
+            </button>
 
-          {/* LEFT LINKS */}
-          <div className="nav-left">
-            <Link className="nav-link" to="/">HOME</Link>
-            <Link className="nav-link" to="/shop">SHOP</Link>
+            <NavLink end to="/" className="gg-nav-link">Home</NavLink>
+            <NavLink to="/shop" className="gg-nav-link">Shop</NavLink>
 
-            <div className="nav-dropdown" ref={categoryRef}>
+            <div className="gg-nav-dropdown" ref={categoryRef}>
               <button
-                className="nav-link dropdown-toggle"
                 type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setCategoryOpen((prev) => !prev);
-                }}
+                className={`gg-nav-link gg-nav-link--btn ${categoryOpen ? "is-open" : ""}`}
+                onClick={() => setCategoryOpen((o) => !o)}
+                aria-expanded={categoryOpen}
               >
-                CATEGORY
+                Collections <FiChevronDown className="gg-nav-chev" />
               </button>
               {categoryOpen && (
-                <div className="dropdown-menu">
-                  <Link to="/category/soap" onClick={() => setCategoryOpen(false)}>Soap</Link>
-                  <Link to="/category/perfume" onClick={() => setCategoryOpen(false)}>Perfume</Link>
-                  <Link to="/category/body-mist" onClick={() => setCategoryOpen(false)}>Body Mist</Link>
-                  <Link to="/category/scrubs" onClick={() => setCategoryOpen(false)}>Scrubs</Link>
+                <div className="gg-nav-menu">
+                  {CATEGORY_LINKS.map((c) => (
+                    <Link key={c.value} to={shopLink(c.value)} className="gg-nav-menu-item">
+                      {c.label}
+                    </Link>
+                  ))}
+                  <Link to="/shop" className="gg-nav-menu-item gg-nav-menu-item--all">
+                    Shop all
+                  </Link>
                 </div>
               )}
             </div>
           </div>
 
-          {/* CENTER LOGO */}
-          <div className="nav-center">
-            <h2 className="nav-logo">GILD + GROVE</h2>
-          </div>
+          {/* CENTER WORDMARK */}
+          <Link to="/" className="gg-nav-logo" aria-label="Gild + Grove home">
+            Gild <em>+</em> Grove
+          </Link>
 
-          {/* RIGHT USER & CART */}
-          <div className="nav-right">
-            <div className="nav-cart-wrapper" onClick={() => setCartOpen(true)}>
-              <FiShoppingBag className="nav-icon nav-cart-icon" />
-              {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
-            </div>
-
+          {/* RIGHT */}
+          <div className="gg-nav-right">
             {user ? (
-              <div className="nav-user" onClick={() => navigate("/userprof")}>
-                <FaUserCircle className="nav-account-icon" size={28} />
-                <span className="nav-username">{user.first_name}</span>
-              </div>
+              <button type="button" className="gg-nav-account" onClick={() => navigate("/userprof")}>
+                <FiUser />
+                <span className="gg-nav-account-name">{user.first_name}</span>
+              </button>
             ) : (
               <>
-                <button className={`nav-login ${isHome ? "nav-login-home" : ""}`} onClick={() => setLoginOpen(true)}>LOGIN</button>
-                <Link to="/sign" className="nav-join">JOIN</Link>
+                <button type="button" className="gg-nav-link gg-nav-link--btn gg-nav-signin" onClick={() => setLoginOpen(true)}>
+                  Sign in
+                </button>
+                <button type="button" className="gg-nav-join" onClick={() => setSignupOpen(true)}>Join</button>
               </>
             )}
-          </div>
 
+            <button type="button" className="gg-nav-cart" onClick={() => setCartOpen(true)} aria-label={`Cart, ${cartCount} items`}>
+              <FiShoppingBag />
+              {cartCount > 0 && <span className="gg-nav-cart-count">{cartCount}</span>}
+            </button>
+          </div>
         </div>
+
+        {/* MOBILE MENU */}
+        {menuOpen && (
+          <div className="gg-nav-mobile">
+            <NavLink end to="/" className="gg-nav-mobile-link">Home</NavLink>
+            <NavLink to="/shop" className="gg-nav-mobile-link">Shop all</NavLink>
+            <p className="gg-nav-mobile-label">Collections</p>
+            {CATEGORY_LINKS.map((c) => (
+              <Link key={c.value} to={shopLink(c.value)} className="gg-nav-mobile-link gg-nav-mobile-link--sub">
+                {c.label}
+              </Link>
+            ))}
+            {!user && (
+              <div className="gg-nav-mobile-actions">
+                <button type="button" className="gg-nav-mobile-btn" onClick={() => { setMenuOpen(false); setLoginOpen(true); }}>
+                  Sign in
+                </button>
+                <button type="button" className="gg-nav-mobile-btn gg-nav-mobile-btn--solid" onClick={() => { setMenuOpen(false); setSignupOpen(true); }}>
+                  Create account
+                </button>
+              </div>
+            )}
+          </div>
+        )}
       </nav>
 
-      {/* Login modal */}
-      <Login isOpen={loginOpen} onClose={() => setLoginOpen(false)} />
+      {/* Sign-in and sign-up overlays (each can switch to the other) */}
+      <Login
+        isOpen={loginOpen}
+        onClose={() => setLoginOpen(false)}
+        onSwitchToSignup={() => { setLoginOpen(false); setSignupOpen(true); }}
+      />
+      {signupOpen && (
+        <Register
+          onClose={() => setSignupOpen(false)}
+          onSwitchToLogin={() => { setSignupOpen(false); setLoginOpen(true); }}
+        />
+      )}
     </>
   );
 }

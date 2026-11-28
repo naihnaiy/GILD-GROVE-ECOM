@@ -5,6 +5,7 @@ import L from "leaflet";
 import io from "socket.io-client";
 import "./deets.css";
 import { FaArrowLeft } from "react-icons/fa";
+import { notify } from "./notify";
 
 const OrderWithMap = () => {
   const { orderId } = useParams();
@@ -82,7 +83,7 @@ const OrderWithMap = () => {
   // Handle Cancel Submission
   const handleCancelSubmit = () => {
     const reason = cancelReason === "others" ? otherReason : cancelReason;
-    if (!reason) return alert("Please select a reason");
+    if (!reason) return notify("Please select a reason");
 
     fetch(`http://localhost:8800/api/tracking/orders/${orderId}/cancel`, {
       method: "POST",
@@ -91,7 +92,7 @@ const OrderWithMap = () => {
     })
       .then(res => res.json())
       .then(() => {
-        alert("Order cancelled successfully");
+        notify("Order cancelled successfully");
         setShowCancelModal(false);
         navigate(-1);
       })

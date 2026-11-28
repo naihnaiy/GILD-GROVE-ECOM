@@ -2,10 +2,13 @@ import React, { useState, useEffect} from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGoogle, faApple, faWindows } from "@fortawesome/free-brands-svg-icons";
-import { FiUser, FiLock } from "react-icons/fi";
+import { FiUser, FiLock, FiX } from "react-icons/fi";
 import "./login.css";
+import "./auth.css";
+import { notify } from "./notify";
 
-export default function Login({ isOpen, onClose }) {
+// onSwitchToSignup (optional): open the sign-up overlay instead of going to /sign
+export default function Login({ isOpen, onClose, onSwitchToSignup }) {
   const [formData, setFormData] = useState({ identifier: "", password: "" });
   const [error, setError] = useState("");
   const [hasError, setHasError] = useState(false);
@@ -25,11 +28,11 @@ export default function Login({ isOpen, onClose }) {
   const navigate = useNavigate();
 
   useEffect(() => {
-    document.body.style.overflow = showForgotModal ? "hidden" : "unset";
+    document.body.style.overflow = showForgotModal || isOpen ? "hidden" : "unset";
     return () => {
       document.body.style.overflow = "unset";
     };
-  }, [showForgotModal]);
+  }, [showForgotModal, isOpen]);
 
   if (!isOpen && !showForgotModal) return null;
 
@@ -160,14 +163,14 @@ const handleSubmit = async (e) => {
 
   const sendOtp = async () => {
     if (!forgotEmail) {
-      alert("Please enter your email or phone number");
+      notify("Please enter your email or phone number");
       return;
     }
 
     const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(forgotEmail);
     const isPhone = /^09\d{9}$/.test(forgotEmail);
     if (!isEmail && !isPhone) {
-      alert("Please enter a valid email or phone number");
+      notify("Please enter a valid email or phone number");
       return;
     }
 
@@ -203,9 +206,9 @@ const handleSubmit = async (e) => {
 
       setStep(2);
       startOtpTimer();
-      alert("OTP sent successfully!");
+      notify("OTP sent successfully!");
     } catch (err) {
-      alert(err.message || "Failed to send OTP. Please try again.");
+      notify(err.message || "Failed to send OTP. Please try again.");
     } finally {
       setForgotLoading(false);
     }
@@ -243,7 +246,7 @@ const handleSubmit = async (e) => {
       if (!res.ok) throw new Error(data.message || "Invalid OTP");
 
       setStep(3);
-      alert("OTP verified successfully!");
+      notify("OTP verified successfully!");
     } catch (err) {
       setOtpError(err.message || "Invalid OTP. Please try again.");
     } finally {
@@ -285,7 +288,7 @@ const handleSubmit = async (e) => {
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || "Failed to reset password");
 
-      alert("Password reset successful! You can now login with your new password.");
+      notify("Password reset successful! You can now login with your new password.");
       resetForgotPasswordState();
       setShowForgotModal(false);
     } catch (err) {
@@ -316,76 +319,95 @@ const handleSubmit = async (e) => {
   return (
     <>
       {isOpen && (
-        <div className="login-overlay">
-          <div className="login-box">
-            <button className="close-btn" onClick={onClose}>×</button>
+        <div
+          className="gg-auth"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="gg-login-title"
+          onMouseDown={(e) => e.target === e.currentTarget && onClose()}
+        >
+          <div className="gg-auth-box">
+            <button type="button" className="gg-auth-close" onClick={onClose} aria-label="Close">
+              <FiX />
+            </button>
 
-            <h2 className="title-login">Welcome Back</h2>
-            <p className="subtitle">Sign in to your account</p>
+            <p className="gg-auth-eyebrow">Gild + Grove</p>
+            <h2 className="gg-auth-title" id="gg-login-title">Welcome back</h2>
+            <p className="gg-auth-sub">Sign in to your account</p>
 
-            <form className="login-form" onSubmit={handleSubmit}>
-              <div className="input-group-login">
-                <span className="input-label-login">Email or Phone</span>
+            <form className="gg-auth-form" onSubmit={handleSubmit} noValidate>
+              <label className="gg-auth-field">
+                <span>Email or phone</span>
                 <input
                   type="text"
                   name="identifier"
-                  placeholder="Enter your email or phone"
+                  autoComplete="username"
+                  placeholder="you@example.com or 09123456789"
                   value={formData.identifier}
                   onChange={handleChange}
-                  className={`input-field-login ${hasError ? "error" : ""}`}
+                  className={hasError ? "is-error" : ""}
+                  autoFocus
                 />
-              </div>
+              </label>
 
-              <div className="input-group-login">
-                <span className="input-label-login">Password</span>
+              <label className="gg-auth-field">
+                <span className="gg-auth-field-row">
+                  Password
+                  <button type="button" className="gg-auth-link" onClick={() => setShowForgotModal(true)}>
+                    Forgot password?
+                  </button>
+                </span>
                 <input
                   type="password"
                   name="password"
-                  placeholder="Enter your password"
+                  autoComplete="current-password"
+                  placeholder="Your password"
                   value={formData.password}
                   onChange={handleChange}
-                  className={`input-field-login ${hasError ? "error" : ""}`}
+                  className={hasError ? "is-error" : ""}
                 />
-                <div className="forgot-container">
-                  <button 
-                    type="button" 
-                    className="forgot-password" 
-                    onClick={() => setShowForgotModal(true)}
-                  >
-                    Forgot password?
-                  </button>
-                </div>
-              </div>
+              </label>
 
-              {error && <div className="error-text-login">{error}</div>}
+              {error && <p className="gg-auth-error" role="alert">{error}</p>}
 
-              <button className="login-btn" type="submit" disabled={loading}>
-                {loading ? "Logging in..." : "LOG IN"}
+              <button className="gg-auth-btn" type="submit" disabled={loading}>
+                {loading ? "Signing in…" : "Sign in"}
               </button>
             </form>
 
-            <div className="divider">or continue with</div>
+            <div className="gg-auth-divider"><span>or continue with</span></div>
 
-            <div className="social-login">
-              <button><FontAwesomeIcon icon={faGoogle} /></button>
-              <button><FontAwesomeIcon icon={faApple} /></button>
-              <button><FontAwesomeIcon icon={faWindows} /></button>
+            <div className="gg-auth-social">
+              <button type="button" aria-label="Continue with Google"><FontAwesomeIcon icon={faGoogle} /></button>
+              <button type="button" aria-label="Continue with Apple"><FontAwesomeIcon icon={faApple} /></button>
+              <button type="button" aria-label="Continue with Microsoft"><FontAwesomeIcon icon={faWindows} /></button>
             </div>
 
-            <p className="signup">
-              Don&apos;t have an account? <Link to="/sign" onClick={onClose}>Sign Up</Link>
+            <p className="gg-auth-foot">
+              New to Gild + Grove?{" "}
+              {onSwitchToSignup ? (
+                <button type="button" className="gg-auth-link gg-auth-link--strong" onClick={onSwitchToSignup}>
+                  Create an account
+                </button>
+              ) : (
+                <Link to="/sign" className="gg-auth-link gg-auth-link--strong" onClick={onClose}>
+                  Create an account
+                </Link>
+              )}
             </p>
           </div>
         </div>
       )}
       {showForgotModal && (
-  <div className="modal-overlay-logad" onClick={handleCloseModal}>
+  <div className="modal-overlay-logad gg-auth gg-auth-forgot" onClick={handleCloseModal}>
     <div className="modal-container-logad" onClick={(e) => e.stopPropagation()}>
       <div className="modal-header-logad">
         <h3 className="modal-title-logad">
           {step === 1 ? "Forgot Password" : step === 2 ? "Verify OTP" : "Reset Password"}
         </h3>
-        <button className="close-btn" onClick={handleCloseModal}>×</button>
+        <button type="button" className="gg-auth-close" onClick={handleCloseModal} aria-label="Close">
+          <FiX />
+        </button>
       </div>
 
       <div className="step-content-logad">

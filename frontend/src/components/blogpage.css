@@ -1,8 +1,8 @@
 /* BlogPage.css */
 
 .blog-page {
-  background: #fff;
-  color: #2c2c2c;
+  background: #fffdf9;
+  color: #1c1a17;
   min-height: 100vh;
   padding-top: 80px;
 }
@@ -10,7 +10,7 @@
 /* Hero Section */
 .blog-hero {
   height: 60vh;
-  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1590736969956-6d9c2a8d6972?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+  background: linear-gradient(rgba(28, 26, 23,0.5), rgba(28, 26, 23,0.5)), url('https://images.unsplash.com/photo-1590736969956-6d9c2a8d6972?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
   background-size: cover;
   background-position: center;
   display: flex;
@@ -26,7 +26,7 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.6));
+  background: linear-gradient(to bottom, rgba(28, 26, 23,0.3), rgba(28, 26, 23,0.6));
   z-index: 1;
 }
 
@@ -75,7 +75,7 @@
   margin-bottom: 24px;
   line-height: 1.2;
   letter-spacing: 1px;
-  text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  text-shadow: 0 4px 20px rgba(28, 26, 23,0.3);
 }
 
 .blog-meta {
@@ -97,7 +97,7 @@
 /* Article Content */
 .blog-content {
   padding: 100px 40px;
-  background: #fff;
+  background: #fffdf9;
 }
 
 .blog-container {
@@ -112,7 +112,7 @@
 .lead-text {
   font-size: 20px;
   line-height: 1.8;
-  color: #555;
+  color: #4a453f;
   font-weight: 300;
   font-style: italic;
   border-left: 4px solid #a67c52;
@@ -127,7 +127,7 @@
 .blog-section h2 {
   font-size: 32px;
   margin-bottom: 24px;
-  color: #2c2c2c;
+  color: #1c1a17;
   font-weight: 600;
   letter-spacing: 0.5px;
 }
@@ -135,7 +135,7 @@
 .blog-section p {
   font-size: 17px;
   line-height: 1.9;
-  color: #555;
+  color: #4a453f;
   margin-bottom: 24px;
   font-weight: 300;
 }
@@ -149,7 +149,7 @@
 .blog-list li {
   font-size: 17px;
   line-height: 1.9;
-  color: #555;
+  color: #4a453f;
   margin-bottom: 16px;
   padding-left: 32px;
   position: relative;
@@ -174,7 +174,7 @@
 }
 
 .family-card {
-  background: #f9f9f9;
+  background: #f6f1e9;
   padding: 32px;
   border-radius: 8px;
   border-left: 4px solid #a67c52;
@@ -182,20 +182,20 @@
 }
 
 .family-card:hover {
-  background: #f5f5f5;
+  background: #f6f1e9;
   transform: translateX(4px);
 }
 
 .family-card h3 {
   font-size: 20px;
   margin-bottom: 12px;
-  color: #2c2c2c;
+  color: #1c1a17;
   font-weight: 600;
 }
 
 .family-card p {
   font-size: 15px;
-  color: #666;
+  color: #5f5850;
   margin: 0;
   line-height: 1.6;
 }
@@ -209,16 +209,16 @@
 }
 
 .note-card {
-  background: #fff;
+  background: #fffdf9;
   padding: 28px;
   border-radius: 8px;
-  border: 2px solid #e8e8e8;
+  border: 2px solid #e8dfd2;
   transition: all 0.3s;
 }
 
 .note-card:hover {
   border-color: #a67c52;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  box-shadow: 0 8px 24px rgba(28, 26, 23,0.08);
 }
 
 .note-card h4 {
@@ -231,7 +231,7 @@
 
 .note-card p {
   font-size: 15px;
-  color: #666;
+  color: #5f5850;
   margin: 0;
   line-height: 1.7;
 }
@@ -253,19 +253,19 @@
 
 .seasonal-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  box-shadow: 0 8px 24px rgba(28, 26, 23,0.08);
 }
 
 .seasonal-card h4 {
   font-size: 20px;
   margin-bottom: 12px;
-  color: #2c2c2c;
+  color: #1c1a17;
   font-weight: 700;
 }
 
 .seasonal-card p {
   font-size: 15px;
-  color: #555;
+  color: #4a453f;
   margin: 0;
   line-height: 1.7;
 }
@@ -279,7 +279,7 @@
 }
 
 .wardrobe-item {
-  background: #fafafa;
+  background: #f6f1e9;
   padding: 28px;
   border-radius: 8px;
   border-top: 3px solid #a67c52;
@@ -287,20 +287,20 @@
 }
 
 .wardrobe-item:hover {
-  background: #f5f5f5;
+  background: #f6f1e9;
   transform: translateY(-4px);
 }
 
 .wardrobe-item h4 {
   font-size: 18px;
   margin-bottom: 12px;
-  color: #2c2c2c;
+  color: #1c1a17;
   font-weight: 700;
 }
 
 .wardrobe-item p {
   font-size: 15px;
-  color: #666;
+  color: #5f5850;
   margin: 0;
   line-height: 1.7;
 }
@@ -321,7 +321,7 @@
 .image-caption {
   text-align: center;
   font-size: 14px;
-  color: #999;
+  color: #a39a90;
   font-style: italic;
   font-weight: 300;
 }
@@ -346,7 +346,7 @@
 .blog-quote p {
   font-size: 24px;
   font-style: italic;
-  color: #2c2c2c;
+  color: #1c1a17;
   margin-bottom: 16px;
   line-height: 1.6;
   font-weight: 400;
@@ -368,36 +368,36 @@
 }
 
 .tip-card {
-  background: #fff;
+  background: #fffdf9;
   padding: 32px;
   border-radius: 8px;
-  border: 1px solid #e8e8e8;
+  border: 1px solid #e8dfd2;
   transition: all 0.3s;
 }
 
 .tip-card:hover {
   border-color: #a67c52;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  box-shadow: 0 8px 24px rgba(28, 26, 23,0.08);
   transform: translateY(-4px);
 }
 
 .tip-card h4 {
   font-size: 18px;
   margin-bottom: 12px;
-  color: #2c2c2c;
+  color: #1c1a17;
   font-weight: 600;
 }
 
 .tip-card p {
   font-size: 15px;
-  color: #666;
+  color: #5f5850;
   margin: 0;
   line-height: 1.7;
 }
 
 /* Blog CTA */
 .blog-cta {
-  background: #2c2c2c;
+  background: #1c1a17;
   color: #fff;
   padding: 60px 50px;
   border-radius: 12px;
@@ -431,8 +431,8 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  background: #fff;
-  color: #2c2c2c;
+  background: #fffdf9;
+  color: #1c1a17;
   padding: 16px 40px;
   border-radius: 50px;
   text-decoration: none;
@@ -454,14 +454,14 @@
 /* Related Posts */
 .related-posts {
   padding: 100px 40px;
-  background: #fafafa;
+  background: #f6f1e9;
 }
 
 .related-posts h2 {
   font-size: 36px;
   text-align: center;
   margin-bottom: 60px;
-  color: #2c2c2c;
+  color: #1c1a17;
   font-weight: 300;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -474,16 +474,16 @@
 }
 
 .related-card {
-  background: #fff;
+  background: #fffdf9;
   border-radius: 8px;
   overflow: hidden;
   transition: all 0.3s;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  box-shadow: 0 2px 12px rgba(28, 26, 23,0.05);
 }
 
 .related-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+  box-shadow: 0 12px 32px rgba(28, 26, 23,0.1);
 }
 
 .related-image {
@@ -495,7 +495,7 @@
 .related-card h3 {
   font-size: 18px;
   padding: 24px 24px 16px;
-  color: #2c2c2c;
+  color: #1c1a17;
   font-weight: 600;
 }
 
@@ -517,9 +517,9 @@
 /* Newsletter */
 .blog-newsletter {
   padding: 80px 40px;
-  background: #fff;
+  background: #fffdf9;
   text-align: center;
-  border-top: 1px solid #f0f0f0;
+  border-top: 1px solid #f6f1e9;
 }
 
 .newsletter-content {
@@ -536,13 +536,13 @@
 .newsletter-content h2 {
   font-size: 32px;
   margin-bottom: 16px;
-  color: #2c2c2c;
+  color: #1c1a17;
   font-weight: 300;
   letter-spacing: 1px;
 }
 
 .newsletter-content p {
-  color: #666;
+  color: #5f5850;
   margin-bottom: 32px;
   font-size: 14px;
   font-weight: 300;
@@ -553,7 +553,7 @@
   gap: 0;
   max-width: 500px;
   margin: 0 auto;
-  border: 2px solid #e8e8e8;
+  border: 2px solid #e8dfd2;
   border-radius: 30px;
   overflow: hidden;
 }
@@ -561,14 +561,14 @@
 .newsletter-form input {
   flex: 1;
   padding: 16px 24px;
-  background: #fff;
+  background: #fffdf9;
   border: none;
-  color: #2c2c2c;
+  color: #1c1a17;
   font-size: 14px;
 }
 
 .newsletter-form input::placeholder {
-  color: #999;
+  color: #a39a90;
 }
 
 .newsletter-form input:focus {
@@ -577,7 +577,7 @@
 
 .newsletter-form button {
   padding: 16px 36px;
-  background: #2c2c2c;
+  background: #1c1a17;
   color: #fff;
   border: none;
   font-weight: 600;
@@ -589,12 +589,12 @@
 }
 
 .newsletter-form button:hover {
-  background: #1a1a1a;
+  background: #1c1a17;
 }
 
 /* Footer */
 .blog-footer {
-  background: #2c2c2c;
+  background: #1c1a17;
   padding: 60px 40px 30px;
   color: #fff;
 }
@@ -618,7 +618,7 @@
 
 .footer-section a {
   display: block;
-  color: #ccc;
+  color: #d4c9ba;
   text-decoration: none;
   margin-bottom: 12px;
   transition: color 0.3s;
@@ -636,7 +636,7 @@
 }
 
 .social a {
-  color: #ccc;
+  color: #d4c9ba;
   font-size: 18px;
   transition: color 0.3s;
 }
@@ -646,7 +646,7 @@
 }
 
 .contact-info p {
-  color: #ccc;
+  color: #d4c9ba;
   font-size: 13px;
   margin-bottom: 8px;
 }
@@ -654,7 +654,7 @@
 .footer-bottom {
   text-align: center;
   padding-top: 30px;
-  border-top: 1px solid #444;
-  color: #999;
+  border-top: 1px solid #4a453f;
+  color: #a39a90;
   font-size: 13px;
 }
